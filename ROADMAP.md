@@ -18,7 +18,7 @@ Project-owned implementation images are distributed via GHCR. See [ecosystem](do
 
 ## Before public publication
 
-- Confirm the open-source license (MIT proposed).
+- Apache License 2.0 selected and included in [LICENSE](LICENSE).
 - Review the logical architecture, terminology, safety boundaries and protocol references.
 - Review commit metadata and repository content. Keep private implementation and product details out of the public architecture.
 - Keep this repository private until the maintainer explicitly authorizes publication.

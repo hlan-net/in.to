@@ -64,4 +64,4 @@ Project-owned implementation container images will use GitHub Container Registry
 
 in.to is not a foundation model, operating system, fieldbus standard, certified safety controller or claim of compatibility with another ecosystem such as Matter.
 
-The intended release is open source. License selection and publication are pending maintainer approval; the MIT License is proposed.
+This project is licensed under the [Apache License, Version 2.0](LICENSE) (SPDX: `Apache-2.0`). Publication remains subject to maintainer approval.
