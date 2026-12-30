@@ -62,6 +62,8 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 
 Concrete IN runtimes, TO services, devices, firmware, drivers, deployment packages and reference hardware belong in separate repositories. They may independently claim conformance to a published version of the architecture and relevant profiles; this repository does not imply conformance for any particular product.
 
+For an illustrative hardware-platform assessment, see [Flipper One as a prospective IN host](ecosystem/assessments/flipper-one.md). This is a hypothetical integration, not an existing in.to implementation or required hardware.
+
 Project-owned implementation container images will use GitHub Container Registry (GHCR). This architecture repository has no container image.
 
 ## Contributing
