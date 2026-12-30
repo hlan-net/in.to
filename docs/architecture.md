@@ -17,9 +17,9 @@ The IN owns the system-level goals and decides which available capabilities to u
 | Context and world state | Maintain relevant, attributable and sufficiently current information |
 | Memory | Retain learned knowledge and prepared memories, including attachment hints, as persistent data independent of executable firmware |
 | Planning and orchestration | Select, sequence, observe and reassess actions |
-| Capability management | Use generic transport and discovery, including remembered locators, to obtain self-described TO capabilities and supervise their availability |
+| Capability management | Use generic transport and discovery, obtain self-described TO capabilities, evaluate candidates before admission, and supervise their availability and contribution to goals |
 | Policy enforcement | Validate and authorize proposed actions within defined limits |
-| Trust management | Establish, verify and revoke identities and authority |
+| Trust management | Establish, challenge, reverify and revoke identities and authority; invalidate delegated reflexes on failure of active trust |
 | Runtime supervision | Observe health, manage failures, audit actions and enter an appropriate degraded state |
 | TO capability | Own, describe and implement capabilities; expose them through MCP and independently enforce local conditions |
 | Local control | Handle timing-sensitive behavior, hardware limits and safe-state transitions independently where applicable |
@@ -48,7 +48,7 @@ flowchart TB
 
 The IN and TO have intentionally asymmetric responsibilities:
 
-- The IN owns system-level goals and selects capabilities in accordance with goals, context and policy.
+- The IN owns system-level goals and selects capabilities in accordance with goals, context and policy. It begins with an empty admitted TO set; discovery and authentication precede goal-oriented evaluation and admission. See [goal-oriented system integrity](goal-integrity.md).
 - Each TO owns the definition, implementation and local enforcement of its capabilities. It may have internal control objectives but does not need to own or interpret the IN's mission.
 - A conforming TO on a transport profile already supported by the IN is usable without changing IN firmware, adding a device-specific driver, or installing an executable, device-specific capability adapter in the IN. A newly learned description is runtime data, not firmware.
 - The transport layer conveys MCP messages and locates endpoints. It must not synthesize TO-specific tools, translate raw device registers into invented semantics, or otherwise take ownership of capability definitions. A legacy component that does not implement MCP may be wrapped by a separate TO implementation, which owns its description and local device driver.
@@ -68,12 +68,12 @@ The IN may learn that an observed event warrants a bounded local response and au
 
 1. Receive or establish a task and applicable policy.
 2. Find candidate providers through a supported discovery mechanism or a prepared or learned memory containing an attachment hint.
-3. Establish trust and compatible protocol behavior, then obtain the provider's own capability descriptions through MCP.
-4. Present the verified and authorized capability catalog to reasoning; retain useful observations and locator information as runtime memory.
+3. Challenge the candidate's identity and establish trust and compatible protocol behavior, then obtain the provider's own capability descriptions through MCP.
+4. Assess the candidate's justified contribution, constraints and possible conflicts against existing goal-critical capabilities in an isolated evaluation. Admit only the approved scope to the operational catalog; retain evidence and locator information as runtime memory.
 5. Collect relevant observations and evaluate their provenance and freshness.
 6. Propose a bounded action and validate its authorization.
 7. Invoke the capability; observe and evaluate its result.
-8. Supervise continued availability, reassess state and recover or degrade safely.
+8. Supervise continued identity validity, availability, goal coherence and evidence; re-evaluate or withdraw capabilities on change. Invalidate active IN-delegated reflexes on failed identity verification of an admitted TO and recover or degrade safely.
 
 These steps describe responsibilities, not a required execution loop or transport session model. Interaction details are defined by the relevant MCP version and interoperability profile.
 
@@ -82,7 +82,8 @@ These steps describe responsibilities, not a required execution loop or transpor
 - Goal ownership belongs to the IN; capability ownership and description belong to each TO.
 - No device-specific executable knowledge is required in the IN for previously unknown, conforming TO providers on a supported generic transport.
 - A GenAI model is a replaceable reasoning component, not the sole decision authority.
-- Discovery is not authorization. A tool proposal does not grant authority to execute it.
+- Discovery, identity verification, evaluation and operational admission are distinct. A tool proposal does not grant authority to execute it.
+- Trust verification cannot be inferred from goal alignment; goal alignment cannot be inferred from cryptographic authentication. A newly evaluated provider must not override established goal-critical behavior without evidence and authorized admission.
 - A TO may refuse a request independently of the IN.
 - A disconnected or revoked capability is not available for further authorized invocation.
 - A failed or uncertain operation is not assumed to be safe to repeat.

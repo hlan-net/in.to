@@ -33,6 +33,7 @@ flowchart TD
 - MCP is independent of the physical attachment. IP networking is one possible transport family; IPv6 is its common baseline without dependency on IPv4. IPv4 and dual-stack operation are permitted.
 - MCP as a semantic capability interface, not a hard real-time control protocol.
 - Self-describing, independently replaceable and authenticated capability providers. No TO-specific firmware, drivers or executable knowledge is required on the IN for a conforming TO over a supported transport.
+- Goal-oriented system integrity: begin with no admitted TOs, verify fresh device identity, evaluate each candidate's justified contribution and conflicts before admission, and reassess the active set as goals, evidence or trust change. Loss of verified identity for an admitted TO invalidates IN-delegated reflexes.
 - Persistent memory may be learned or provisioned in advance, including attachment hints for providers that cannot announce themselves.
 - Local policy enforcement and safety independent of model inference. Optional IN-authorized reflexes may execute locally or between TOs within bounded authority.
 - No mandatory cloud, public DNS or particular hardware platform.
@@ -50,6 +51,7 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 | [Memory](docs/memory.md) | Persistent memory, prepared hints and learned knowledge |
 | [Delegated reflexes](docs/reflexes.md) | Optional IN-authorized local or peer responses |
 | [Security](docs/security.md) | Trust, independent enforcement and physical safety |
+| [Goal-oriented system integrity](docs/goal-integrity.md) | Identity challenges, incremental capability admission, conflict evaluation and reflex invalidation |
 | [Ecosystem architecture](docs/ecosystem.md) | Separation of architecture and implementation repositories |
 | [Haamu reference implementation](docs/haamu.md) | Proposed virtual reference system and validation environment (non-normative) |
 | [Ecosystem catalogue](ecosystem/) | Independent implementations and assessments of existing solutions |

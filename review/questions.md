@@ -9,6 +9,7 @@ Use the [agent task](AGENT_REVIEW.md) for role classification and review instruc
 | ID | Requirements | Scope | Question | Validation |
 | --- | --- | --- | --- | --- |
 | Q01 | IN-09 | IN / system | Who owns and changes system-level goals, and who selects capabilities? Can a goal change without redefining TO behavior? | V01 |
+| Q25 | IN-12, IN-13 | IN / system | Does IN start with no admitted TOs, assess the need and conflicts of each new candidate, and prevent unvalidated candidate evidence from overriding established goal-critical behavior? | V13 |
 | Q02 | IN-01 | IN | Can the reasoning component be replaced or exercised with a controlled substitute? | V01 |
 | Q03 | TO-01 | TO / system | Does the provider own and send its own MCP capability descriptions rather than relying on a device-specific definition in the IN? | V02 |
 | Q04 | IN-10, NET-04 | IN / transport / system | Can an independently developed, previously unknown TO be used over a supported profile with unchanged IN executables and a transparent generic transport? | V02 |
@@ -37,7 +38,8 @@ Use the [agent task](AGENT_REVIEW.md) for role classification and review instruc
 | Q12 | IN-05, SEC-01 | IN / system | Does an unauthorized or invalid controlled action fail before invocation, regardless of model output or attachment hints? | V06, V08 |
 | Q13 | TO-05, SEC-01 | TO / system | Does the provider enforce its own applicable authorization, local limits and safe behavior even if IN input is invalid? | V06, V08 |
 | Q14 | SEC-02 | IN / TO / system | Can credentials and grants expire or be revoked, and is their enforcement independent of cached memory or discovery? | V06 |
-| Q15 | REF-01, REF-02 | Optional reflex scope | If peer-to-peer or local learned reflexes exist, does the IN authorize the rule and its bounded authority while TOs enforce it independently of model inference? Are rule version, activation, revocation, conflict and independent safety distinguishable? | V12 |
+| Q26 | SEC-03 | IN / TO / system | Can IN challenge the enrolled device identity with fresh, replay-resistant verification, reverify at defined times and withdraw operational authority on failure? | V14 |
+| Q15 | REF-01, REF-02, REF-03 | Optional reflex scope | If local or peer reflexes exist, does IN authorize bounded rules while TOs independently enforce them? Does a failed identity challenge of an admitted TO invalidate all active IN-delegated reflexes, including bounded local expiry on loss of contact, without disabling independent safeguards? | V12, V14 |
 
 ## Reliability and evidence
 

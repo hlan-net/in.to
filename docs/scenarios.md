@@ -5,7 +5,7 @@ These scenarios describe expected architecture behavior, not executable examples
 ## Observe and act
 
 1. An IN receives a task and its constraints.
-2. It discovers, verifies and authorizes an observation provider and an action provider.
+2. Starting with no admitted TOs, it discovers candidate observation and action providers, challenges their identities, evaluates their justified contribution and admits authorized capabilities.
 3. The observation provider returns contextual information with suitable provenance and freshness.
 4. The IN proposes an action, checks applicable policy and invokes the capability.
 5. The action provider independently validates the request and reports its outcome.
@@ -19,10 +19,14 @@ The common network interaction can be demonstrated without IPv4. An implementati
 2. An authorized prepared memory supplies a locator for a provider that cannot announce itself on the attachment.
 3. The IN uses the existing profile to contact the provider and establish trust.
 4. The provider supplies its own capability descriptions and local constraints through MCP.
-5. The IN selects and uses an authorized capability according to its goal, and may retain useful learned memory.
+5. The IN evaluates its contribution and potential conflicts before admitting the authorized capability; it may retain useful learned memory.
 6. After restart or reconnection, the IN can reuse the locator but verifies identity, current capability availability and authorization again.
 
 No IN firmware modification, TO-specific driver or executable semantic adapter is required. A transport that supports automatic discovery may omit the locator hint.
+
+## Goal-oriented capability admission
+
+An IN has a goal to remain upright and has admitted relevant orientation and motion providers and stabilization capability. A candidate microphone reports wind-like sound. Verify its identity and evaluate it separately from the active system; do not treat sound alone as evidence of a fall when the established observations indicate no loss of balance. Keep any unvalidated corrective use out of the admitted set. If evidence later establishes a useful contribution or detects an existing sensor fault, reconsider the justified scope without assuming established sensors are infallible. Independent safety responses are not delayed or disabled. See [goal-oriented system integrity](goal-integrity.md).
 
 ## External context and authority
 
@@ -30,7 +34,7 @@ An IN may request relevant context from a separately trusted provider. The provi
 
 ## Optional delegated reflex
 
-An IN observes a situation and identifies a beneficial bounded local response. It proposes and obtains applicable authority for a rule connecting an observation to an action. Participating TO providers accept or reject the rule according to their own conditions. In a simulated or otherwise appropriately controlled environment, the event triggers the approved response without waiting for another inference step. Independent safeguards remain effective. The rule has a defined lifecycle, including expiry or revocation and behavior when the IN is unavailable. See [delegated reflexes](reflexes.md).
+An IN observes a situation and identifies a beneficial bounded local response. It proposes and obtains applicable authority for a rule connecting an observation to an action. Participating TO providers accept or reject the rule according to their own conditions. In a simulated or otherwise appropriately controlled environment, the event triggers the approved response without waiting for another inference step. Independent safeguards remain effective. The rule has a defined lifecycle, including bounded expiry or revocation and behavior when the IN is unavailable. A failed identity challenge of an admitted TO invalidates all active IN-delegated reflexes; locally enforced expiry covers loss of revocation delivery, and independent safety remains intact. See [delegated reflexes](reflexes.md).
 
 ## Failure and degradation
 

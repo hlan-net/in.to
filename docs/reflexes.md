@@ -27,6 +27,7 @@ flowchart TD
 - A reflex is runtime information rather than a required change to IN firmware or a new definition of a device's capabilities.
 - A TO-to-TO message grants no authority merely because another TO transmitted it. An implementation needs an explicit trust and bounded delegation model for the participating identities, trigger, permitted action and validity.
 - A reflex must not bypass local constraints or grant unrestricted device-to-device control. Conflicting responses, revocation, loss of authority, restart, and loss of IN connectivity need explicit behavior appropriate to the deployment.
+- A failed or expired identity challenge of an admitted TO, or failure of trust on which the active system relies, invalidates all active IN-delegated reflexes for that logical IN. The IN withdraws authority immediately and informs participants; TOs enforce revocation and bounded grant expiry independently even when contact is lost. No old rule is automatically reinstated after a successful new challenge. Independent safety interlocks and local safety behavior remain effective. See [goal-oriented system integrity](goal-integrity.md).
 - No IN model inference is assumed to be needed on the execution path of an activated local reflex. The actual event and command transport may be MCP or an applicable separate data or control plane; no real-time guarantee is implied by MCP.
 
 ## Lifecycle
@@ -34,8 +35,8 @@ flowchart TD
 1. Observe behavior and identify a potential rule.
 2. Propose the bounded trigger, response, participants and authority.
 3. Evaluate risks and conflicts, validate applicable behavior, and obtain required approval.
-4. Activate only within the declared policy and independently accepted local conditions.
+4. Activate only within the declared policy, currently admitted participants, verified trust, bounded authority lifetime and independently accepted local conditions.
 5. When the trigger occurs, the authorized participants execute the bounded response.
-6. Monitor available evidence, record the configured rule and outcomes as appropriate, and revise, expire or withdraw the rule. Participants apply explicit behavior for unavailable IN or revoked authority.
+6. Monitor available evidence, record the configured rule and outcomes as appropriate, and revise, expire or withdraw the rule. A failed identity challenge of an admitted TO triggers withdrawal of all IN-delegated reflexes. Participants apply explicit behavior for unavailable IN or revoked or expired authority. Reauthorization requires fresh validation.
 
 The exact protocol and representation are intentionally open. Deployments without peer interaction or local adaptive reflexes remain in scope of the general architecture. Permanent local hardware safety interlocks and deterministic controllers are distinct from an IN-learned reflex and must remain independent wherever required.

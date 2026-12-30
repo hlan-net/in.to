@@ -17,6 +17,8 @@ The requirements apply to the logical IN–TO boundary regardless of hardware, p
 | IN-09 | The IN owns and maintains system-level goals, and determines which capabilities to use subject to authorization and policy. | Changing a goal changes the IN's decisions without redefining any TO capability. |
 | IN-10 | The IN uses previously unknown conforming TO providers through supported transport profiles without device-specific firmware, software updates or driver installations. | Add an independently implemented TO after the IN has been built; the IN learns its MCP description and uses it after authorization without modifying the executable. |
 | IN-11 | The IN can retain persistent runtime memory, including knowledge learned through experience and prepared memories supplied in advance. | A previously learned or prepared locator and its provenance remain available after restart, and stale information is rechecked. |
+| IN-12 | The IN starts with no admitted TOs and admits a candidate only after verified identity, evaluation of a justified contribution to the goal, compatibility with existing goal-critical capabilities and approved operational scope. | Start empty, evaluate a candidate in isolation, hold a candidate with unresolved conflict and admit a justified candidate without changing IN executable code. |
+| IN-13 | The IN supervises goal-oriented integrity of its active capability set, using attributable evidence, uncertainty, goal constraints and explicit re-evaluation on changes. | Introduce inconsistent candidate observations and demonstrate they cannot override established goal-critical behavior without evaluation; withdraw or restrict capabilities when their justification no longer holds. |
 | TO-01 | TO providers own and self-describe their capabilities over the agreed MCP interface on a supported generic transport profile. | An independently developed IN retrieves the provider's own definitions and uses the capability without a TO-specific IN adapter. |
 | TO-02 | Capabilities describe typed inputs, outputs and applicable bounds. | The provider rejects invalid requests. |
 | TO-03 | Provider identity is independent of its network address. | Address change does not change established identity. |
@@ -28,6 +30,7 @@ The requirements apply to the logical IN–TO boundary regardless of hardware, p
 | NET-03 | A deployment's selected link and physical network satisfy its applicable performance and reliability needs. | The implementation supplies workload-specific evidence. |
 | SEC-01 | Untrusted, unauthenticated or unauthorized providers and requests cannot obtain controlled access. | Negative trust and authorization cases are rejected. |
 | SEC-02 | Identity, authorization, credentials and revocation have explicit lifecycle boundaries. | A revoked identity cannot continue authorized use beyond stated policy limits. |
+| SEC-03 | A TO proves possession of an enrolled identity credential using a fresh, replay-resistant challenge or equivalent verified authentication mechanism. The IN reverifies trust as defined by the profile and withdraws operational authority on failed or expired verification. | Demonstrate a valid proof, replay rejection, mismatch or timeout, provider exclusion and fresh verification before readmission. A rejected unadmitted candidate alone does not invalidate established trust. |
 | INT-01 | An implementation declares the architecture and interoperability profile versions it supports. | Conformance evidence identifies the implemented scope and exceptions. |
 
 ## Optional delegated-reflex requirements
@@ -38,6 +41,7 @@ These requirements apply only when the evaluated implementation supports IN-auth
 | --- | --- | --- |
 | REF-01 | IN may authorize a bounded reflex while preserving goal ownership and TO capability ownership; execution does not require IN model inference on each trigger. | In a simulated supported scenario, the authorized response executes locally or between TOs without waiting for reasoning. |
 | REF-02 | Reflex authority, participants, bounds, activation, validity, conflict handling and revocation are explicit; local enforcement and independent safety remain intact. | Unauthorized or revoked triggers are rejected, loss of IN is handled according to declared policy, and applicable independent safeguards remain effective. |
+| REF-03 | A failed or expired identity challenge of an admitted TO (or invalidation of trust used by the active system) invalidates all active reflexes delegated by that logical IN; participants independently enforce revocation and bounded grant expiry, and withdrawn reflexes require fresh validation and authority before reactivation. | Simulate challenge failure during an active reflex, confirm withdrawal at the IN, verify effective cessation on notification or within the declared expiry bound if disconnected, and show that independent safeguards remain enabled. |
 
 ## Constraints
 
@@ -48,6 +52,6 @@ These requirements apply only when the evaluated implementation supports IN-auth
 - Access to external memory, credentials or other sensitive material remains subject to each provider's policy.
 - Favor explicit semantics and independently verifiable interfaces over vendor-specific assumptions.
 
-Goals and memories are runtime data, not device-specific executable extensions. A prepared hint may describe how to contact a provider, but never substitutes for the provider's own capability description or authorization. A particular IN is not required to support every physical transport profile.
+See [goal-oriented system integrity](goal-integrity.md) for admission, challenge and supervision semantics. Goals and memories are runtime data, not device-specific executable extensions. A prepared hint may describe how to contact a provider, but never substitutes for the provider's own capability description or authorization. A particular IN is not required to support every physical transport profile.
 
 The verification objectives illustrate evidence expected from separate implementations. They do not mandate a particular test tool or product.

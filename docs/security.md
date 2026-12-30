@@ -8,12 +8,17 @@ Treat provider discovery, transport traffic, prepared and learned memories, exte
 
 ## Trust boundaries
 
-- Discovering a device never authorizes it. Commissioning must establish a stable device identity and verify credentials against a deployment trust policy.
+- Discovering a device never authorizes it. Commissioning must establish a stable device identity and verify a fresh, replay-resistant proof of the enrolled credential against a deployment trust policy. Continued verification is governed by the selected security profile.
 - MCP endpoints must establish appropriate identity, authorization and transport protection for their deployment. Networked profiles use authenticated encrypted transport where appropriate to the threat model and must respect applicable MCP HTTP requirements. Direct attachment does not itself establish trust. Local provisioning, credentials and device attestation need dedicated profile design.
 - Deny actions by default. Allow-list approved devices and capabilities, restrict parameters, and separate read access from physical actuation.
 - Keep secrets out of model context, tool descriptions, DNS TXT records, logs and images.
 - The reasoning engine receives only permitted capability metadata, not direct control of raw hardware or credentials.
-- Provider identity, attachment locators and operating permissions are separate concerns. Prepared memories must not bypass enrollment, capability verification or authorization. Revocation must stop future authorized actions.
+- Provider identity, attachment locators and operating permissions are separate concerns. Prepared memories must not bypass enrollment, capability verification, goal-oriented evaluation or authorization. Revocation must stop future authorized actions.
+- A failed or expired identity challenge of an admitted TO requires immediate withdrawal of the provider's authorized use and invalidation of all active IN-delegated reflexes. Invalid credentials of an unadmitted candidate alone do not withdraw existing trust, unless the failure actually invalidates identity or authority used by the active system. Distributed enforcement uses explicit revocation and locally enforced bounded authority; do not assume instantaneous delivery of revocation or disable independent safety controls. See [goal-oriented system integrity](goal-integrity.md).
+
+## Goal-oriented admission and supervision
+
+An IN starts with no admitted TOs. Candidate identity is verified before capability evaluation; even a valid credential does not establish the candidate's usefulness, truthfulness or compatibility. Evaluate the proposed contribution in a limited, non-authoritative context, resolve goal-critical conflict and grant only the justified operational scope. Continually re-evaluate the active set against the current goals, constraints and evidence. This complements rather than replaces cryptographic integrity, runtime trust policy and independent hazard controls. See [goal-oriented system integrity](goal-integrity.md).
 
 ## Safe execution
 

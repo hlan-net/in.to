@@ -48,12 +48,13 @@ flowchart TD
 | Stage | Objective | Expected evidence |
 | --- | --- | --- |
 | Discovery | Connect to simulated TOs without device-specific IN code. | Observed capability discovery and successful invocation of advertised tools. |
+| Identity and goal-oriented admission | Start with no admitted TOs; verify fresh identity and assess a candidate's contribution and conflicts with existing goal-critical observations before operational admission. | Challenge replay/failure tests, staged admission, a conflicting simulated observation held outside the active set, evidence for a justified admission. |
 | Goal-directed behavior | Use observations and available actions to complete a simple goal. | Reproducible scenario with independent verification of the resulting state. |
 | Persistent memory | Retain and reuse learned knowledge or prepared attachment hints. | Demonstrated behavior across an IN restart. |
-| Delegated reflex | Establish an authorized, bounded sensor-to-actuator response and exercise it without per-event model inference. | Validated trigger, action, scope, withdrawal and local enforcement in the sandbox. |
+| Delegated reflex | Establish an authorized, bounded sensor-to-actuator response and exercise it without per-event model inference. | Validated trigger, action, scope, local expiry, and withdrawal of all active delegated reflexes on failed identity challenge of an admitted TO; independent enforcement in the sandbox. |
 | Physical integration | Add a physical TO alongside the simulated TOs. | Evidence of adoption over a supported transport without TO-specific changes to the IN. |
 
-The initial stages should remain deliberately small. Reflexes are optional and subject to the [delegated reflex](reflexes.md) and [security](security.md) boundaries; a simulated result does not establish physical safety.
+The initial stages should remain deliberately small. The [goal-oriented integrity](goal-integrity.md) extension defines additional prospective validation work, not a claim that the initial Haamu 0.1 prototype already implements these controls. Reflexes are optional and subject to the [delegated reflex](reflexes.md) and [security](security.md) boundaries; a simulated result does not establish physical safety.
 
 Record the architecture revision, implementation versions, configuration, expected outcomes, results and known limitations. Use the [agent-guided Architecture Review](../review/) to assess each implementation and publish reusable, scoped evidence through the [ecosystem catalogue](../ecosystem/).
 
