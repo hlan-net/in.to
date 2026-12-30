@@ -37,9 +37,11 @@ For a substantive architecture proposal, address the relevant questions:
 - How does it affect memory, trust, authorization or physical safety where applicable?
 - What evidence or verification scenario could demonstrate the intended behavior?
 
-## Independent implementations
+## Implementations and assessments
 
-You can contribute by implementing an IN, a TO, a generic transport binding or a conformance test suite in a separate repository. Share the architecture version and profile being evaluated, the evidence available, and any limitations or incompatibilities. Share links to repositories or test results you have permission to publish. Do not claim validated compatibility or safety where it has not been demonstrated.
+You can contribute even without changing the architecture or writing new code. Add an intentional in.to implementation or an assessment of an existing solution to the [ecosystem catalogue](ecosystem/). Copy the [entry template](ecosystem/ENTRY_TEMPLATE.md) into the relevant category, identify the solution version and architecture scope, map relevant requirements to findings and evidence, and submit a focused pull request with a link in the category index.
+
+You may independently assess a third-party solution without its developer participating in in.to, and partial alignment or a documented gap is useful. Distinguish documentary evidence from actual tests and independently reproduced results. Share only information you are entitled to publish. A catalogue listing is not certification or endorsement. If your findings suggest an architecture change, open a separate architecture proposal.
 
 ## Documentation and licensing
 

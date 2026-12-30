@@ -2,7 +2,7 @@
 
 ## Repository boundaries
 
-`hlan-net/in.to` is the canonical architecture repository. It defines what interoperable intelligent systems are expected to do and how their logical roles relate. It does not contain concrete runtimes, device-specific code, firmware, product designs, deployment manifests or hardware compatibility claims.
+`hlan-net/in.to` is the canonical architecture repository. It defines what interoperable intelligent systems are expected to do and how their logical roles relate. It does not contain concrete runtimes, device-specific code, firmware, product designs or deployment manifests. Its [ecosystem catalogue](../ecosystem/) indexes implementations and scoped evidence-based assessments without certifying any product.
 
 Separate repositories may implement one or more roles:
 
@@ -20,6 +20,10 @@ Possible project-owned repository names include `in.to-core`, `in.to-<capability
 ## Dependencies and conformance
 
 The architecture must not depend on any one implementation. Implementations reference an explicit architecture version and the applicable interoperability profiles. Each declares which requirements it satisfies and which constraints or deviations apply. Architectural decisions arise from independent evidence, rather than automatically inheriting one product's design choices.
+
+## Ecosystem catalogue
+
+Independent implementations may contribute links and evidence to the [implementation catalogue](../ecosystem/implementations/). Existing solutions can also be evaluated against the reference architecture in the [assessment catalogue](../ecosystem/assessments/), even if they were not designed for in.to. An evaluation records the relevant version, requirement mapping, evidence and limitations. A listing does not make the implementation normative or establish certification, endorsement or physical safety.
 
 ## Distribution
 

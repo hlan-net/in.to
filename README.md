@@ -49,7 +49,8 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 | [Networking](docs/networking.md) | Generic transport profiles, IP networking and discovery |
 | [Memory](docs/memory.md) | Persistent memory, prepared hints and learned knowledge |
 | [Security](docs/security.md) | Trust, independent enforcement and physical safety |
-| [Ecosystem](docs/ecosystem.md) | Separation of architecture and implementation repositories |
+| [Ecosystem architecture](docs/ecosystem.md) | Separation of architecture and implementation repositories |
+| [Ecosystem catalogue](ecosystem/) | Independent implementations and assessments of existing solutions |
 | [Scenarios](docs/scenarios.md) | Technology-independent interaction scenarios |
 | [Specifications](specifications/) | Shared interoperability contract areas |
 | [Roadmap](ROADMAP.md) | Architecture and specification development |
@@ -62,7 +63,7 @@ Project-owned implementation container images will use GitHub Container Registry
 
 ## Contributing
 
-Architecture proposals, documentation improvements, use cases and evidence from independent implementations are welcome. Start with an issue for substantive proposals or submit a pull request for a focused documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
+Architecture proposals, documentation improvements, use cases and evidence from independent implementations are welcome. Contributors can also add their own implementations or independently evaluate existing solutions in the [ecosystem catalogue](ecosystem/), including partial alignment and untested gaps. Start with an issue for substantive proposals or submit a pull request for a focused documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
 
 ## Scope and license
 
