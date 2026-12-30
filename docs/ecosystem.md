@@ -13,7 +13,7 @@ Separate repositories may implement one or more roles:
 | Reference platform | Assembly, hardware selection, firmware, network design and deployment instructions for an actual system |
 | Integration / conformance | Reproducible tests, adapters and interoperability evidence |
 
-A separate implementation may encompass several logical responsibilities. Repository structure and process boundaries are not architectural boundaries. Implementations need not belong to the same GitHub organization.
+TO-specific driver code and capability definitions belong to the separate TO implementation, not IN firmware. A generic transport adapter in an IN carries messages and locates endpoints, rather than describing the capabilities of individual products. A separate implementation may encompass several logical responsibilities. Repository structure and process boundaries are not architectural boundaries. Implementations need not belong to the same GitHub organization.
 
 Possible project-owned repository names include `in.to-core`, `in.to-<capability>` and `in.to-platform-<name>`. These are examples only; no such repositories are created or reserved by this document.
 

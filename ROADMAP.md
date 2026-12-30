@@ -6,7 +6,7 @@ Status: proposed. Milestones describe the evolution of the reference architectur
 | --- | --- | --- |
 | A0 — Scope and principles | Shared vocabulary, logical roles, architecture boundaries and ecosystem structure | Maintainer reviews initial architecture and license. |
 | A1 — Logical architecture | IN and TO responsibilities, interaction planes and lifecycle | Reviewed requirements and architecture-level scenarios. |
-| A2 — Interoperability baseline | Versioned common contracts for MCP/IPv6, discovery and trust | Agreed profile scope and compatibility requirements. |
+| A2 — Interoperability baseline | Versioned common contracts for self-description, MCP transport profiles, memory-assisted discovery and trust | Agreed profile scope and compatibility requirements. |
 | A3 — Independent validation | Feedback from separately maintained implementations | Conformance evidence and documented interoperability gaps. |
 | A4 — Architecture release | Versioned, publicly reviewable architecture and applicable profiles | Published documents, traceable changes and scope of validation. |
 

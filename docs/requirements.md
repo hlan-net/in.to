@@ -1,26 +1,30 @@
 # Architecture requirements
 
-Status: draft 0.2. These are shared design requirements and proposed verification objectives, not a particular implementation backlog or validated conformance standard.
+Status: draft 0.3. These are shared design requirements and proposed verification objectives, not a particular implementation backlog or validated conformance standard.
 
 The requirements apply to the logical IN–TO boundary regardless of hardware, programming language, operating system or deployment model.
 
 | ID | Requirement | Example verification objective |
 | --- | --- | --- |
 | IN-01 | The IN supports a replaceable reasoning engine. | Equivalent capability interactions can be exercised without a particular model. |
-| IN-02 | The IN discovers or configures TO endpoints and negotiates compatible MCP behavior. | Independent providers can expose usable capabilities. |
+| IN-02 | The IN discovers or locates TO endpoints through generic transport profiles, including prepared or learned attachment hints, and negotiates compatible MCP behavior. | Independent providers can expose usable capabilities without adding device-specific executable knowledge. |
 | IN-03 | The IN tracks available capabilities and their usability. | A disconnected or revoked TO becomes unavailable. |
 | IN-04 | The IN maintains relevant observations with provenance, time, quality and freshness where appropriate. | Stale information cannot satisfy a freshness-dependent action precondition. |
 | IN-05 | Proposed controlled actions pass policy and input validation before invocation. | A forbidden capability or invalid parameter is denied. |
 | IN-06 | The IN can account for action requests, outcomes and policy decisions. | An interaction can be reconstructed without disclosing secrets. |
 | IN-07 | Failure of reasoning produces controlled degradation. | An unavailable reasoning engine cannot issue new model-driven commands. |
 | IN-08 | The architecture permits operation without a mandatory remote service. | An appropriately configured local deployment works without WAN access. |
-| TO-01 | Native TO providers expose capabilities via the agreed MCP/IPv6 profile. | An independently developed client can use the exposed capability. |
+| IN-09 | The IN owns and maintains system-level goals, and determines which capabilities to use subject to authorization and policy. | Changing a goal changes the IN's decisions without redefining any TO capability. |
+| IN-10 | The IN uses previously unknown conforming TO providers through supported transport profiles without device-specific firmware, software updates or driver installations. | Add an independently implemented TO after the IN has been built; the IN learns its MCP description and uses it after authorization without modifying the executable. |
+| IN-11 | The IN can retain persistent runtime memory, including knowledge learned through experience and prepared memories supplied in advance. | A previously learned or prepared locator and its provenance remain available after restart, and stale information is rechecked. |
+| TO-01 | TO providers own and self-describe their capabilities over the agreed MCP interface on a supported generic transport profile. | An independently developed IN retrieves the provider's own definitions and uses the capability without a TO-specific IN adapter. |
 | TO-02 | Capabilities describe typed inputs, outputs and applicable bounds. | The provider rejects invalid requests. |
 | TO-03 | Provider identity is independent of its network address. | Address change does not change established identity. |
 | TO-04 | Operations have defined success, failure and uncertainty semantics. | An uncertain action is not blindly repeated. |
 | TO-05 | TO providers independently enforce applicable access, operating and safety constraints. | A disallowed operation cannot bypass local enforcement. |
-| NET-01 | Native IN–TO interoperability must not depend on IPv4; IPv6 is the common baseline. IPv4 support, including dual-stack deployments, is permitted. | End-to-end baseline interactions work with IPv4 unavailable; optional IPv4 support does not violate conformance. |
-| NET-02 | Capabilities can be discovered without public DNS. | A new provider can be discovered within a configured deployment. |
+| NET-01 | MCP interaction is independent of IP where a direct transport profile is supported. For networked profiles, interoperability must not depend on IPv4; IPv6 is the common network baseline. IPv4 and dual-stack operation are permitted. | Demonstrate a supported direct profile without IP, or the applicable IP network profile without IPv4. Optional IPv4 support does not violate conformance. |
+| NET-02 | TO endpoints can be found without public DNS, either by discovery provided by the attachment profile or by an explicit locator hint. | Find an automatically discoverable provider and, for an applicable non-self-discoverable profile, use a prepared memory to locate a provider without a firmware change. |
+| NET-04 | Generic transport adapters preserve MCP semantics and do not define device capabilities. | Different TO providers on the same transport use the same IN adapter without TO-specific code. |
 | NET-03 | A deployment's selected link and physical network satisfy its applicable performance and reliability needs. | The implementation supplies workload-specific evidence. |
 | SEC-01 | Untrusted, unauthenticated or unauthorized providers and requests cannot obtain controlled access. | Negative trust and authorization cases are rejected. |
 | SEC-02 | Identity, authorization, credentials and revocation have explicit lifecycle boundaries. | A revoked identity cannot continue authorized use beyond stated policy limits. |
@@ -34,5 +38,7 @@ The requirements apply to the logical IN–TO boundary regardless of hardware, p
 - Native capability interaction has no mandatory public DNS, public cloud or public network exposure requirement.
 - Access to external memory, credentials or other sensitive material remains subject to each provider's policy.
 - Favor explicit semantics and independently verifiable interfaces over vendor-specific assumptions.
+
+Goals and memories are runtime data, not device-specific executable extensions. A prepared hint may describe how to contact a provider, but never substitutes for the provider's own capability description or authorization. A particular IN is not required to support every physical transport profile.
 
 The verification objectives illustrate evidence expected from separate implementations. They do not mandate a particular test tool or product.

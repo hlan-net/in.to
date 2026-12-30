@@ -1,19 +1,19 @@
 # Security and physical safety
 
-Status: draft 0.2. This architecture is not a safety-certified system.
+Status: draft 0.3. This architecture is not a safety-certified system.
 
 ## Threat model
 
-Treat peripheral discovery, network traffic, external observations, tool descriptions and model output as untrusted input. Relevant threats include rogue peripherals, spoofed discovery records, compromised credentials, command replay, prompt injection through resource content, denial of service, unsafe model-generated actions and loss of model or network availability.
+Treat provider discovery, transport traffic, prepared and learned memories, external observations, tool descriptions and model output as untrusted input. A location hint can be incorrect or malicious; it conveys neither authority nor capability ownership. Relevant threats include rogue peripherals, spoofed discovery records, compromised credentials, command replay, prompt injection through resource content, denial of service, unsafe model-generated actions and loss of model or network availability.
 
 ## Trust boundaries
 
 - Discovering a device never authorizes it. Commissioning must establish a stable device identity and verify credentials against a deployment trust policy.
-- Network MCP endpoints for real devices must authenticate and authorize peers; use encrypted authenticated transport. The selected authentication profile must respect the applicable MCP HTTP requirements. Local provisioning, certificate lifecycle and device attestation need a dedicated design.
+- MCP endpoints must establish appropriate identity, authorization and transport protection for their deployment. Networked profiles use authenticated encrypted transport where appropriate to the threat model and must respect applicable MCP HTTP requirements. Direct attachment does not itself establish trust. Local provisioning, credentials and device attestation need dedicated profile design.
 - Deny actions by default. Allow-list approved devices and capabilities, restrict parameters, and separate read access from physical actuation.
 - Keep secrets out of model context, tool descriptions, DNS TXT records, logs and images.
 - The reasoning engine receives only permitted capability metadata, not direct control of raw hardware or credentials.
-- Peripheral identity, addresses and operating permissions are separate concerns. Revocation must stop future authorized actions.
+- Provider identity, attachment locators and operating permissions are separate concerns. Prepared memories must not bypass enrollment, capability verification or authorization. Revocation must stop future authorized actions.
 
 ## Safe execution
 

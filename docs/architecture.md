@@ -1,45 +1,57 @@
 # Logical reference architecture
 
-Status: draft 0.2. The architecture describes logical responsibilities and interaction boundaries, not a prescribed implementation or validated product.
+Status: draft 0.3. The architecture describes logical responsibilities and interaction boundaries, not a prescribed implementation or validated product.
 
 ## System boundary
 
 An in.to system contains one logical Intelligent Nucleus (IN) and an extensible set of Tools & Observations (TO) capability providers. A logical IN can span processes or hosts; the architecture does not prescribe where each responsibility is deployed. Federation between independent IN systems is outside the initial profile.
 
-The IN consumes observations and coordinates actions in pursuit of a task or goal. TO providers supply capabilities and independently enforce their own operating constraints. A TO can be a physical peripheral or another independent service. Capabilities are discovered and invoked through the native MCP interface over IP. IPv6 provides the common network baseline without requiring IPv4; implementations may also support IPv4.
+The IN owns the system-level goals and decides which available capabilities to use in pursuit of them. Goals may be provided by an operator or other authorized source; ownership here is responsibility for their interpretation, prioritization and pursuit, not a requirement that the IN invent its own mission. TO providers own and describe the capabilities they offer and independently enforce their own operating constraints. A TO can be a physical peripheral or another independent service. The IN communicates through generic, supported MCP transport profiles. Networked and directly attached providers are both possible; IP is not required for every attachment. For IP networking, IPv6 is the common baseline without requiring IPv4, and IPv4 may coexist.
 
 ## Logical responsibilities
 
 | Domain | Responsibility |
 | --- | --- |
-| Intent and goals | Accept and interpret the task, objectives and constraints |
+| Intent and goals | Own, maintain, interpret and prioritize the system-level goals and constraints |
 | Reasoning | Evaluate context, observations and potential actions with an interchangeable reasoning engine |
 | Context and world state | Maintain relevant, attributable and sufficiently current information |
+| Memory | Retain learned knowledge and prepared memories, including attachment hints, as persistent data independent of executable firmware |
 | Planning and orchestration | Select, sequence, observe and reassess actions |
-| Capability management | Discover, identify, negotiate, register and supervise available TO capabilities |
+| Capability management | Use generic transport and discovery, including remembered locators, to obtain self-described TO capabilities and supervise their availability |
 | Policy enforcement | Validate and authorize proposed actions within defined limits |
 | Trust management | Establish, verify and revoke identities and authority |
 | Runtime supervision | Observe health, manage failures, audit actions and enter an appropriate degraded state |
-| TO capability | Expose a discoverable semantic interface and enforce its local conditions |
+| TO capability | Own, describe and implement capabilities; expose them through MCP and independently enforce local conditions |
 | Local control | Handle timing-sensitive behavior, hardware limits and safe-state transitions independently where applicable |
 
 A responsibility is a logical obligation rather than a mandatory software module. For example, an IN is responsible for making trustworthy context available to reasoning, but persistent storage may be provided by a separate TO. Similarly, a key can remain in an external trust provider; using an authorized capability does not imply obtaining the key itself.
 
 ```mermaid
 flowchart TB
-    H["Operator / mission"] --> O["IN: intent and orchestration"]
+    H["Operator / mission"] --> O["IN: goal ownership and orchestration"]
+    O <--> MEM["Persistent memory"]
     O <--> R["Reasoning"]
     O <--> W["Context and world state"]
     O --> P["Policy enforcement"]
     P --> B["Capability management"]
-    D["Trust management and discovery"] --> B
-    B <-->|MCP / IPv6| N["TO capabilities"]
+    D["Trust and discovery"] --> B
+    MEM -->|Prepared or learned locator hints| D
+    B <-->|MCP via generic transport| N["TO-owned, self-described capabilities"]
     N <--> S["Sensing and actuation"]
     N <--> C["Memory and information"]
     N <--> T["Identity and trust"]
     L["Independent local enforcement"] --- S
     L --- T
 ```
+
+## Goal ownership and capability ownership
+
+The IN and TO have intentionally asymmetric responsibilities:
+
+- The IN owns system-level goals and selects capabilities in accordance with goals, context and policy.
+- Each TO owns the definition, implementation and local enforcement of its capabilities. It may have internal control objectives but does not need to own or interpret the IN's mission.
+- A conforming TO on a transport profile already supported by the IN is usable without changing IN firmware, adding a device-specific driver, or installing an executable, device-specific capability adapter in the IN. A newly learned description is runtime data, not firmware.
+- The transport layer conveys MCP messages and locates endpoints. It must not synthesize TO-specific tools, translate raw device registers into invented semantics, or otherwise take ownership of capability definitions. A legacy component that does not implement MCP may be wrapped by a separate TO implementation, which owns its description and local device driver.
 
 ## Interaction planes
 
@@ -51,9 +63,9 @@ flowchart TB
 ## Lifecycle
 
 1. Receive or establish a task and applicable policy.
-2. Discover capability providers or load enrolled endpoints.
-3. Establish trust and compatible protocol behavior.
-4. Present the authorized capability catalog to reasoning.
+2. Find candidate providers through a supported discovery mechanism or a prepared or learned memory containing an attachment hint.
+3. Establish trust and compatible protocol behavior, then obtain the provider's own capability descriptions through MCP.
+4. Present the verified and authorized capability catalog to reasoning; retain useful observations and locator information as runtime memory.
 5. Collect relevant observations and evaluate their provenance and freshness.
 6. Propose a bounded action and validate its authorization.
 7. Invoke the capability; observe and evaluate its result.
@@ -63,6 +75,8 @@ These steps describe responsibilities, not a required execution loop or transpor
 
 ## Architectural invariants
 
+- Goal ownership belongs to the IN; capability ownership and description belong to each TO.
+- No device-specific executable knowledge is required in the IN for previously unknown, conforming TO providers on a supported generic transport.
 - A GenAI model is a replaceable reasoning component, not the sole decision authority.
 - Discovery is not authorization. A tool proposal does not grant authority to execute it.
 - A TO may refuse a request independently of the IN.
@@ -71,4 +85,4 @@ These steps describe responsibilities, not a required execution loop or transpor
 - Independent safety controls remain independent of model, MCP and network availability.
 - Integration with other ecosystems can be implemented through explicit adapters; no compatibility is implied without evidence.
 
-See [requirements](requirements.md), [networking](networking.md), [security](security.md) and [ecosystem](ecosystem.md).
+See [requirements](requirements.md), [networking](networking.md), [memory](memory.md), [security](security.md) and [ecosystem](ecosystem.md).

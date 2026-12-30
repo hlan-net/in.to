@@ -8,17 +8,18 @@ An open, AI-native reference architecture for modular intelligent systems operat
 
 ## Concept
 
-An intelligent system should reason about its environment and use discoverable capabilities without hard-coding the devices and services that provide them.
+An intelligent system should own its goals, reason about its environment, and choose independently provided capabilities without hard-coding the devices and services that provide them.
 
-- **IN — Intelligent Nucleus:** the logical decision-making core. It interprets goals and observations, maintains context, plans and coordinates authorized actions using an interchangeable reasoning engine.
-- **TO — Tools & Observations:** independent capability providers. These may expose sensing, actuation, information, storage, identity, trust or other services through the Model Context Protocol (MCP).
+- **IN — Intelligent Nucleus:** the logical owner of the system's goals and the decisions about which available capabilities to use. It maintains memory and context, plans and coordinates authorized actions using an interchangeable reasoning engine.
+- **TO — Tools & Observations:** independent owners and self-describers of their capabilities. They may expose sensing, actuation, information, storage, identity, trust or other services through the Model Context Protocol (MCP). A TO may enforce local conditions but need not know the IN's system-level goals.
 
 ```mermaid
 flowchart TD
-    U["Operator / mission"] --> IN["IN — Intelligent Nucleus"]
+    U["Operator / mission"] --> IN["IN — Goals and reasoning"]
+    IN <--> MEM["Memory: prepared hints and learned experience"]
     IN <--> R["Reasoning engine"]
     IN --> P["Policy and capability broker"]
-    P <-->|MCP over IPv6| N["TO capability network"]
+    P <-->|MCP over supported transports| N["Self-describing TO providers"]
     N <--> S["Sensing and actuation"]
     N <--> M["Memory and information"]
     N <--> T["Identity and trust"]
@@ -29,9 +30,10 @@ flowchart TD
 ## Principles
 
 - Model-independent reasoning; local inference is a first-class option.
-- IPv6 as a common network baseline, without dependency on IPv4. IPv4 support and dual-stack operation are permitted.
+- MCP is independent of the physical attachment. IP networking is one possible transport family; IPv6 is its common baseline without dependency on IPv4. IPv4 and dual-stack operation are permitted.
 - MCP as a semantic capability interface, not a hard real-time control protocol.
-- Discoverable, independently replaceable and authenticated capability providers.
+- Self-describing, independently replaceable and authenticated capability providers. No TO-specific firmware, drivers or executable knowledge is required on the IN for a conforming TO over a supported transport.
+- Persistent memory may be learned or provisioned in advance, including attachment hints for providers that cannot announce themselves.
 - Local policy enforcement and safety independent of model inference.
 - No mandatory cloud, public DNS or particular hardware platform.
 - Logical architecture separated from deployment topology and implementation.
@@ -44,7 +46,8 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 | --- | --- |
 | [Architecture](docs/architecture.md) | Logical roles, components and system boundaries |
 | [Requirements](docs/requirements.md) | Architecture-level requirements and verification objectives |
-| [Networking](docs/networking.md) | IPv6, MCP, discovery and transport boundaries |
+| [Networking](docs/networking.md) | Generic transport profiles, IP networking and discovery |
+| [Memory](docs/memory.md) | Persistent memory, prepared hints and learned knowledge |
 | [Security](docs/security.md) | Trust, independent enforcement and physical safety |
 | [Ecosystem](docs/ecosystem.md) | Separation of architecture and implementation repositories |
 | [Scenarios](docs/scenarios.md) | Technology-independent interaction scenarios |
