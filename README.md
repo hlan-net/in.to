@@ -51,6 +51,7 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 | [Delegated reflexes](docs/reflexes.md) | Optional IN-authorized local or peer responses |
 | [Security](docs/security.md) | Trust, independent enforcement and physical safety |
 | [Ecosystem architecture](docs/ecosystem.md) | Separation of architecture and implementation repositories |
+| [Haamu reference implementation](docs/haamu.md) | Proposed virtual reference system and validation environment (non-normative) |
 | [Ecosystem catalogue](ecosystem/) | Independent implementations and assessments of existing solutions |
 | [Architecture Review](review/) | Agent-guided role classification, assessment and reusable validation |
 | [Scenarios](docs/scenarios.md) | Technology-independent interaction scenarios |
