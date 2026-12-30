@@ -1,0 +1,22 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS artifacts
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build and test artifacts
+build/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+.venv/

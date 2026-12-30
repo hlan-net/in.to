@@ -1,0 +1,35 @@
+# Security and physical safety
+
+Status: draft 0.1. This architecture is not a safety-certified system.
+
+## Threat model
+
+Treat peripheral discovery, network traffic, external observations, tool descriptions and model output as untrusted input. Relevant threats include rogue peripherals, spoofed discovery records, compromised credentials, command replay, prompt injection through resource content, denial of service, unsafe model-generated actions and loss of model or network availability.
+
+## Trust boundaries
+
+- Discovering a device never authorizes it. Commissioning must establish a stable device identity and verify credentials against a deployment trust policy.
+- Network MCP endpoints for real devices must authenticate and authorize peers; use encrypted authenticated transport. The selected authentication profile must respect the applicable MCP HTTP requirements. Local provisioning, certificate lifecycle and device attestation need a dedicated design.
+- Deny actions by default. Allow-list approved devices and capabilities, restrict parameters, and separate read access from physical actuation.
+- Keep secrets out of model context, tool descriptions, DNS TXT records, logs and images.
+- The reasoning engine receives only permitted capability metadata, not direct control of raw hardware or credentials.
+- Peripheral identity, addresses and operating permissions are separate concerns. Revocation must stop future authorized actions.
+
+## Safe execution
+
+The IN validates each proposed action against an explicit policy before sending a request. The TO validates received commands independently and enforces local limits, state checks and watchdogs. Safety-related controls must not rely on successful model inference, MCP, discovery, network timing or cloud access.
+
+For physical hardware, define the safe state per hazard analysis. Loss of communication, invalid requests, unexpected motion, reboot and power faults require appropriate local fault handling. An independent emergency stop and interlocks are necessary where risk warrants them. A safe state is not always equivalent to immediately cutting all power.
+
+Use idempotency keys or explicit operation correlation where required. Never automatically repeat a physical action if its prior outcome is uncertain. Include bounded timeouts and expiry, and reject stale commands according to the agreed semantics.
+
+The initial prototype uses simulated actuator state or low-risk bench devices. Moving hardware requires a separate hazard assessment, tested limits and fault-injection validation before higher-risk use.
+
+## Audit and release
+
+- Record identity, capability, policy result, correlation identifier, timing and outcome; redact secrets and sensitive observations.
+- Keep build and release permissions minimal. Container publishing must use the GitHub Actions token with narrowly scoped package permissions when possible.
+- Pin dependencies and third-party CI actions, test artifacts, and add provenance and vulnerability checks before public releases.
+- Review repository and package visibility independently before publication, and review commit metadata, history and configuration for personal information or secrets.
+
+Security claims and conformance status remain provisional until tested.
