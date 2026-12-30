@@ -4,7 +4,7 @@ Independent evaluations of existing solutions against in.to. A solution does not
 
 | Evaluated solution | Evaluated version / configuration | Architecture revision / profile | Entry |
 | --- | --- | --- | --- |
-| — | No entries yet | — | — |
+| Flipper One | Public development specifications; hypothetical IN host | Draft 0.4; no profile tested | [Candidate platform assessment](flipper-one.md) |
 
 To add an assessment, use the [entry template](../ENTRY_TEMPLATE.md) and add a link to its entry in this table. Document partial alignment, gaps, untested behavior and available evidence. Multiple assessments of the same solution are welcome when they cover different versions, configurations or perspectives.
 
