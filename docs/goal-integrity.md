@@ -33,6 +33,24 @@ The trust profile declares the unit boundaries, identities or derived references
 
 For example, an anonymous I²C sensor can be evaluated as part of an identified measurement assembly. The IN may accept the assembly's evidence about its approved sensor attachment and operation without asserting that the sensor has a unique hardware identity. Alternatively, an assembly with a sufficiently discriminating verified configuration and challenge response can be assigned a derived identity. A bus address alone identifies neither case.
 
+### Cross-TO functional verification: light and camera
+
+A composite trust unit can obtain evidence from the observable relationship between two independently checkable TOs. One TO implements an action and another observes its external effect. The relationship, rather than a unique identifier on each component, is part of the evidence of the unit's functioning and integrity.
+
+For example, consider a light TO with no unique hardware identifier and a camera TO. Each capability can be checked separately within its applicable trust boundary: the light exposes a controllable illumination capability and the camera exposes an observation capability with a verified observation path. In an isolated, low-risk evaluation, the IN can choose a fresh, safe test pattern, request the light to change state and compare the camera's observations of the relevant scene region and intervals with the requested changes. The resulting evidence covers the actuation path, the observation path and the expected physical relationship between them. The combination can support verification of the composite without requiring an individual identity on the light.
+
+```mermaid
+flowchart LR
+    IN["IN: fresh bounded challenge"] --> L["TO: light"]
+    L -->|Observable light changes| E["Physical environment"]
+    E --> C["TO: camera"]
+    C -->|Independent observations| IN
+```
+
+This is a functional challenge, not necessarily cryptographic authentication. Correlation with a fresh challenge can provide evidence of current operation and the expected relationship; it does not by itself prove a unique physical identity, exclude an equivalent replacement, guarantee uncompromised firmware, or defeat fabricated or colluding observations. A security profile must account for the independence, provenance, freshness and integrity of the verification paths, expected behavior, tolerances and threat model; the IN must not treat a TO's own success response as sufficient independent confirmation. An appropriately verified unit can accept an equivalent replacement when its identity/equivalence policy permits it. The challenge can be a part of composite integrity evidence without falsely claiming individual authentication. Where the required trust cannot be established, restrict or deny use.
+
+Perform assessment under independently enforced limits; an admitted unit's failed required integrity check triggers the active-system trust failure behavior below. A failed trial of an unadmitted candidate alone does not invalidate existing unrelated trust. The IN owns the objective and evaluation decision; each TO owns the capability description and implementation.
+
 ## Identity challenge and continued trust
 
 Before admitting a TO, the IN (or its trusted verifier acting on its behalf) verifies the relevant trust unit using a fresh, replay-resistant challenge or equivalent verified mechanism, bound to the expected identity or baseline, applicable session or attachment context, and the TO's relationship to that unit. An individual credential may be challenged directly; a composite may provide fresh evidence bound to its trusted boundary, or its properties may be assessed through an independently trusted measurement path. For example, a fresh unpredictable challenge can be answered with an enrolled credential-backed signature. An equivalent established authenticated transport handshake may satisfy identity proof if it provides the required binding, but does not by itself establish the composition or integrity of an anonymous member. Private keys are not disclosed. Do not invent application cryptography or assume MCP discovery, stdio attachment, a self-reported name or an unverified fingerprint proves identity.

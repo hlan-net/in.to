@@ -52,6 +52,7 @@ flowchart TD
 | Goal-directed behavior | Use observations and available actions to complete a simple goal. | Reproducible scenario with independent verification of the resulting state. |
 | Persistent memory | Retain and reuse learned knowledge or prepared attachment hints. | Demonstrated behavior across an IN restart. |
 | Composite trust | Exercise a simulated anonymous TO member within a verified group and a derived composite identity/baseline. | Evidence of scoped group verification, permitted equivalence, rejection of unauthorized composition or binding changes and dependent capability exclusion; no claim of member-level unique identity. |
+| Cross-TO functional verification | Simulate a light and camera (or analogous action/observation TOs) as a composite functional challenge. | Fresh requested state changes observed through a separately checkable TO; mismatch rejection, evidence limitations and applicable trust withdrawal in simulation. |
 | Delegated reflex | Establish an authorized, bounded sensor-to-actuator response and exercise it without per-event model inference. | Validated trigger, action, scope, local expiry, and withdrawal of all active delegated reflexes on failed verification of an admitted TO's individual or composite trust unit; independent enforcement in the sandbox. |
 | Physical integration | Add a physical TO alongside the simulated TOs. | Evidence of adoption over a supported transport without TO-specific changes to the IN. |
 
