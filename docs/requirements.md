@@ -1,6 +1,6 @@
 # Architecture requirements
 
-Status: draft 0.3. These are shared design requirements and proposed verification objectives, not a particular implementation backlog or validated conformance standard.
+Status: draft 0.4. These are shared design requirements and proposed verification objectives, not a particular implementation backlog or validated conformance standard.
 
 The requirements apply to the logical IN–TO boundary regardless of hardware, programming language, operating system or deployment model.
 
@@ -29,6 +29,15 @@ The requirements apply to the logical IN–TO boundary regardless of hardware, p
 | SEC-01 | Untrusted, unauthenticated or unauthorized providers and requests cannot obtain controlled access. | Negative trust and authorization cases are rejected. |
 | SEC-02 | Identity, authorization, credentials and revocation have explicit lifecycle boundaries. | A revoked identity cannot continue authorized use beyond stated policy limits. |
 | INT-01 | An implementation declares the architecture and interoperability profile versions it supports. | Conformance evidence identifies the implemented scope and exceptions. |
+
+## Optional delegated-reflex requirements
+
+These requirements apply only when the evaluated implementation supports IN-authorized local or peer reflexes.
+
+| ID | Requirement | Example verification objective |
+| --- | --- | --- |
+| REF-01 | IN may authorize a bounded reflex while preserving goal ownership and TO capability ownership; execution does not require IN model inference on each trigger. | In a simulated supported scenario, the authorized response executes locally or between TOs without waiting for reasoning. |
+| REF-02 | Reflex authority, participants, bounds, activation, validity, conflict handling and revocation are explicit; local enforcement and independent safety remain intact. | Unauthorized or revoked triggers are rejected, loss of IN is handled according to declared policy, and applicable independent safeguards remain effective. |
 
 ## Constraints
 

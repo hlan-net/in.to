@@ -34,7 +34,7 @@ flowchart TD
 - MCP as a semantic capability interface, not a hard real-time control protocol.
 - Self-describing, independently replaceable and authenticated capability providers. No TO-specific firmware, drivers or executable knowledge is required on the IN for a conforming TO over a supported transport.
 - Persistent memory may be learned or provisioned in advance, including attachment hints for providers that cannot announce themselves.
-- Local policy enforcement and safety independent of model inference.
+- Local policy enforcement and safety independent of model inference. Optional IN-authorized reflexes may execute locally or between TOs within bounded authority.
 - No mandatory cloud, public DNS or particular hardware platform.
 - Logical architecture separated from deployment topology and implementation.
 
@@ -48,9 +48,11 @@ The architecture specifies what an IN or TO must provide and how they interact, 
 | [Requirements](docs/requirements.md) | Architecture-level requirements and verification objectives |
 | [Networking](docs/networking.md) | Generic transport profiles, IP networking and discovery |
 | [Memory](docs/memory.md) | Persistent memory, prepared hints and learned knowledge |
+| [Delegated reflexes](docs/reflexes.md) | Optional IN-authorized local or peer responses |
 | [Security](docs/security.md) | Trust, independent enforcement and physical safety |
 | [Ecosystem architecture](docs/ecosystem.md) | Separation of architecture and implementation repositories |
 | [Ecosystem catalogue](ecosystem/) | Independent implementations and assessments of existing solutions |
+| [Architecture Review](review/) | Agent-guided role classification, assessment and reusable validation |
 | [Scenarios](docs/scenarios.md) | Technology-independent interaction scenarios |
 | [Specifications](specifications/) | Shared interoperability contract areas |
 | [Roadmap](ROADMAP.md) | Architecture and specification development |
@@ -63,7 +65,7 @@ Project-owned implementation container images will use GitHub Container Registry
 
 ## Contributing
 
-Architecture proposals, documentation improvements, use cases and evidence from independent implementations are welcome. Contributors can also add their own implementations or independently evaluate existing solutions in the [ecosystem catalogue](ecosystem/), including partial alignment and untested gaps. Start with an issue for substantive proposals or submit a pull request for a focused documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
+Architecture proposals, documentation improvements, use cases and evidence from independent implementations are welcome. Contributors can also add their own implementations or independently evaluate existing solutions in the [ecosystem catalogue](ecosystem/), including partial alignment and untested gaps. Use the [agent review task](review/AGENT_REVIEW.md) to evaluate a project with an agent in that project's context. Start with an issue for substantive proposals or submit a pull request for a focused documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
 
 ## Scope and license
 

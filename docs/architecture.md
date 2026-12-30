@@ -1,6 +1,6 @@
 # Logical reference architecture
 
-Status: draft 0.3. The architecture describes logical responsibilities and interaction boundaries, not a prescribed implementation or validated product.
+Status: draft 0.4. The architecture describes logical responsibilities and interaction boundaries, not a prescribed implementation or validated product.
 
 ## System boundary
 
@@ -59,6 +59,10 @@ The IN and TO have intentionally asymmetric responsibilities:
 - **Capability plane:** performs authorized semantic operations through MCP. A capability exposes bounded operations rather than unrestricted access to its implementation.
 - **Observation plane:** provides attributable, timestamped observations and information. High-rate media and continuous telemetry may use separate data transports associated with capability metadata.
 - **Local control and enforcement plane:** provides time-sensitive control, independent authorization, hardware limits or fault handling as applicable. It does not depend on inference or network responsiveness.
+
+## Delegated reflexes (optional)
+
+The IN may learn that an observed event warrants a bounded local response and authorize a reflex rule. Participating TO providers can execute that response locally or through direct TO-to-TO communication without waiting for IN reasoning on each event. The IN retains system-goal ownership and delegated-rule authority; TOs retain capability ownership and independent local enforcement. Peer communication is optional and does not imply unrestricted authority, a specific peer protocol, or a validated safety function. See [Delegated reflexes](reflexes.md).
 
 ## Lifecycle
 

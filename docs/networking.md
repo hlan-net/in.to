@@ -1,6 +1,6 @@
 # Communication and attachment architecture
 
-Status: draft 0.3.
+Status: draft 0.4.
 
 ## Shared semantic boundary
 
@@ -43,6 +43,8 @@ The logical namespace uses DNS-style ordering: IN is the root and TO.IN denotes 
 ## Other data and control planes
 
 High-bandwidth observations, media and timing-sensitive feedback loops may use appropriate separate data or control planes. The associated MCP capability may refer to them without making MCP a raw data or real-time control transport. Physical deployments validate timing, throughput, reliability and applicable safety properties for their workloads.
+
+For optional [delegated reflexes](reflexes.md), a participating TO may communicate directly with another TO under explicit delegated authority. The architecture leaves the peer transport profile open. Local or direct execution must not imply that MCP or ordinary IP is an independently validated real-time or safety control mechanism.
 
 ## References
 

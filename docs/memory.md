@@ -1,6 +1,6 @@
 # Memory
 
-Status: draft 0.3.
+Status: draft 0.4.
 
 Memory is persistent information available to the IN as runtime data, distinct from executable firmware and from the authority of a TO's own capability definitions. The IN owns the system's goals and decisions, and can retain knowledge over time. The physical storage mechanism is an implementation choice: memory may be internal, external or offered through an independently trusted TO.
 
@@ -27,6 +27,8 @@ An illustrative logical record, not a proposed wire or storage format:
 | Validity or freshness | Whether the hint should be rechecked or retired |
 
 The hint says **where and how to contact** a provider, not **what the provider can do**. Once reached, the TO supplies its own identity and capability descriptions through the agreed protocol; the IN independently verifies identity and authorization. A locator can become stale, be reused by another device or be incorrect. Remembering a capability description does not make it current.
+
+Learned memories may also inform a proposed [delegated reflex](reflexes.md), and may retain its established rule, version or observed outcomes as appropriate. Remembering a proposed or previously active rule does not itself authorize reactivation or physical action.
 
 ## Lifecycle and bootstrap
 

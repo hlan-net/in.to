@@ -39,6 +39,8 @@ A documented claim is not the same as a demonstrated behavior. Identify the evid
 
 ## Validation and evidence
 
+If an agent-guided architecture review was performed, link or summarize the review report, including its scope, role classification and validation evidence.
+
 Describe any test methodology, configuration, versions, observations and results. Link to shareable documentation, source, test reports, or reproducible steps. If no tests were performed, say so explicitly.
 
 ## Limitations and gaps

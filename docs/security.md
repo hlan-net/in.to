@@ -1,6 +1,6 @@
 # Security and physical safety
 
-Status: draft 0.3. This architecture is not a safety-certified system.
+Status: draft 0.4. This architecture is not a safety-certified system.
 
 ## Threat model
 
@@ -24,6 +24,8 @@ For physical hardware, define the safe state per hazard analysis. Loss of commun
 Use idempotency keys or explicit operation correlation where required. Never automatically repeat a physical action if its prior outcome is uncertain. Include bounded timeouts and expiry, and reject stale commands according to the agreed semantics.
 
 Physical implementations require a separate hazard assessment, tested limits and fault-injection validation appropriate to their use. Architecture conformance alone is not evidence that a device is safe to operate.
+
+For optional [delegated reflexes](reflexes.md), the fact that an IN learned a rule or another TO emitted an event does not automatically authorize a physical response. Require appropriate approval, bounded delegation, local enforcement, conflict and revocation behavior, and evidence of the separate safety design. Do not equate an adaptive reflex with an independent safety function.
 
 ## Audit and implementation lifecycle
 

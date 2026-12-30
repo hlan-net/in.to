@@ -13,6 +13,10 @@ An implementation can also have one or more separate assessments. Existing solut
 
 Open-source and commercial solutions may be listed. Keep source code, firmware, product designs and implementation-specific test tooling in their own repositories or distribution channels. Do not copy proprietary or confidential material here.
 
+## Agent-guided review
+
+The [in.to Architecture Review](../review/) is the default structured way to evaluate a project. Give an agent in the target project context the [review task](../review/AGENT_REVIEW.md). Role classification comes first; assessments can document the resulting role, partial alignment, unknowns and evidence. Review reports may remain private or be shared with the catalogue at the contributor's discretion.
+
 ## How to add an entry
 
 1. Choose the appropriate category and copy [ENTRY_TEMPLATE.md](ENTRY_TEMPLATE.md) into that directory, using a clear, stable filename.

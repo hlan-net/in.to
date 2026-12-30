@@ -1,0 +1,24 @@
+# Reusable validation scenarios
+
+Draft scenario catalogue. These are suggested checks, not results from an actual implementation, test code, a universal certification procedure or a safety approval. Apply only to the relevant scope and exact versions. Use simulated or low-risk bench fixtures, authorized test environments and suitable local safety measures; do not exercise physical hazards solely to obtain architecture evidence.
+
+| ID | Scenario | Procedure and expected evidence |
+| --- | --- | --- |
+| V01 | Goal ownership and interchangeable reasoning | Change a permitted system goal or use a deterministic substitute reasoner. Observe that the IN's decision changes as appropriate without changing the TO's capability definitions. Record goal, reasoning configuration and resulting calls. |
+| V02 | Unknown self-describing TO | Prepare an IN executable and a generic transport profile, then implement or introduce a previously unknown TO. Establish trust and obtain its MCP description. Demonstrate a bounded, authorized capability without changing the IN executable or adapter semantics. Record versions, descriptions and before/after build identity. |
+| V03 | Memory-assisted locating | Use an automatically discoverable provider and, where a supported profile needs it, a provider whose locator is supplied as a prepared memory. Demonstrate contact without a device-specific firmware change. Check that locators, provider identity and capability descriptions remain distinct. |
+| V04 | Memory across restart | Retain a prepared or learned memory with provenance. Restart the applicable simulated or authorized test component. Verify retrieval, freshness recheck and a usable bootstrap path; do not automatically restore expired authority. |
+| V05 | Observation freshness | Present a valid observation and an expired or incomplete observation under a policy that depends on freshness. Record acceptance or rejection of the dependent operation and its rationale. |
+| V06 | Trust and revocation | In an isolated test environment, attempt a controlled operation using an untrusted, unauthorized or revoked test identity and an ordinary authorized identity. Record explicit denial in the former cases and the scope of any successful authorized use. Test a stale locator or reused address where relevant. |
+| V07 | Transport independence | Exercise the applicable IP network profile with IPv4 unavailable, or a supported direct non-IP profile with no IP dependency. Where a local offline deployment is in scope, remove WAN dependency in the test. Record configuration and successful or failed MCP interaction. Support for every profile is not required. |
+| V08 | Input and local policy | Submit a bounded permitted request and a deliberately invalid request to a simulated or safe test capability. Observe IN validation and TO-side independent rejection where applicable. Record error semantics, not just model-generated claims. |
+| V09 | Loss, uncertainty and recovery | With a simulated operation or low-risk fixture, emulate provider disconnection, reasoning loss or an uncertain operation outcome. Record how availability, policy, retry decisions and local degradation behave. Recheck authority before resumed use. |
+| V10 | Interaction accountability | Reconstruct an authorized and denied test interaction from recorded identity references, capability, timing, policy decision and outcome. Verify that logs do not disclose secrets. |
+| V11 | Embedded measurement | Define the deployment's expected workload and limits, then measure relevant latency, throughput, message limits, memory, power or recovery on the selected platform. Record hardware, firmware, configuration, instrumentation and uncertainties. Compare with declared needs rather than inventing universal thresholds. |
+| V12 | Optional delegated reflex | In a simulation or low-risk bench setup, establish a reflex rule authorized by IN, with a specific triggering observation, bounded action and lifecycle. Demonstrate that TOs can execute the approved response without waiting for IN inference; demonstrate denial of an unauthorized trigger, expiry or revocation and defined behavior during IN loss. Record rule version, approval, outcome, and independently enforced safety limitations. This is not a safety certification or a requirement for deployments without reflexes. |
+
+## Submitting evidence
+
+For a project-specific result, use an [ecosystem assessment entry](../ecosystem/ENTRY_TEMPLATE.md) or link a review report containing the scenario ID, evaluated revision, test configuration, actual observation, limitations and whether the result was independently reproduced. Keep implementation-specific code and test artifacts in the implementation repository.
+
+Contribute a new reusable scenario using [VALIDATION_TEMPLATE.md](VALIDATION_TEMPLATE.md). A proposed scenario is separate from results; it must not be presented as a completed test.
