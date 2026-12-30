@@ -60,6 +60,10 @@ Concrete IN runtimes, TO services, devices, firmware, drivers, deployment packag
 
 Project-owned implementation container images will use GitHub Container Registry (GHCR). This architecture repository has no container image.
 
+## Contributing
+
+Architecture proposals, documentation improvements, use cases and evidence from independent implementations are welcome. Start with an issue for substantive proposals or submit a pull request for a focused documentation fix. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
+
 ## Scope and license
 
 in.to is not a foundation model, operating system, fieldbus standard, certified safety controller or claim of compatibility with another ecosystem such as Matter.
