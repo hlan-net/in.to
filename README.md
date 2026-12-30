@@ -33,7 +33,7 @@ flowchart TD
 - MCP is independent of the physical attachment. IP networking is one possible transport family; IPv6 is its common baseline without dependency on IPv4. IPv4 and dual-stack operation are permitted.
 - MCP as a semantic capability interface, not a hard real-time control protocol.
 - Self-describing, independently replaceable and authenticated capability providers. No TO-specific firmware, drivers or executable knowledge is required on the IN for a conforming TO over a supported transport.
-- Goal-oriented system integrity: begin with no admitted TOs, verify fresh device identity, evaluate each candidate's justified contribution and conflicts before admission, and reassess the active set as goals, evidence or trust change. Loss of verified identity for an admitted TO invalidates IN-delegated reflexes.
+- Goal-oriented system integrity: begin with no admitted TOs, verify an individual or composite trust unit and each TO's binding to it, evaluate each candidate's justified contribution and conflicts before admission, and reassess the active set as goals, evidence or trust change. Individual TO identifiers are not mandatory. Loss of verified trust for an admitted TO invalidates IN-delegated reflexes.
 - Persistent memory may be learned or provisioned in advance, including attachment hints for providers that cannot announce themselves.
 - Local policy enforcement and safety independent of model inference. Optional IN-authorized reflexes may execute locally or between TOs within bounded authority.
 - No mandatory cloud, public DNS or particular hardware platform.

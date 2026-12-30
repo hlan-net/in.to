@@ -8,17 +8,17 @@ Treat provider discovery, transport traffic, prepared and learned memories, exte
 
 ## Trust boundaries
 
-- Discovering a device never authorizes it. Commissioning must establish a stable device identity and verify a fresh, replay-resistant proof of the enrolled credential against a deployment trust policy. Continued verification is governed by the selected security profile.
+- Discovering a device never authorizes it. Commissioning must verify the applicable individual or composite trust unit and TO binding using fresh, replay-resistant evidence against a deployment trust policy. A unique identifier or credential for each TO is not required. A shared identified unit or adequately verified derived composite identity must have explicit boundaries, accepted composition, capability bindings, change handling and an appropriate trusted verification path. Continued verification is governed by the selected security profile.
 - MCP endpoints must establish appropriate identity, authorization and transport protection for their deployment. Networked profiles use authenticated encrypted transport where appropriate to the threat model and must respect applicable MCP HTTP requirements. Direct attachment does not itself establish trust. Local provisioning, credentials and device attestation need dedicated profile design.
-- Deny actions by default. Allow-list approved devices and capabilities, restrict parameters, and separate read access from physical actuation.
+- Deny actions by default. Allow-list approved trust units, TO bindings and capabilities, restrict parameters, and separate read access from physical actuation.
 - Keep secrets out of model context, tool descriptions, DNS TXT records, logs and images.
 - The reasoning engine receives only permitted capability metadata, not direct control of raw hardware or credentials.
 - Provider identity, attachment locators and operating permissions are separate concerns. Prepared memories must not bypass enrollment, capability verification, goal-oriented evaluation or authorization. Revocation must stop future authorized actions.
-- A failed or expired identity challenge of an admitted TO requires immediate withdrawal of the provider's authorized use and invalidation of all active IN-delegated reflexes. Invalid credentials of an unadmitted candidate alone do not withdraw existing trust, unless the failure actually invalidates identity or authority used by the active system. Distributed enforcement uses explicit revocation and locally enforced bounded authority; do not assume instantaneous delivery of revocation or disable independent safety controls. See [goal-oriented system integrity](goal-integrity.md).
+- A failed or expired verification of an admitted TO's trust unit requires immediate withdrawal of all dependent providers' authorized use and invalidation of all active IN-delegated reflexes. Invalid credentials of an unadmitted candidate alone do not withdraw existing trust, unless the failure actually invalidates identity or authority used by the active system. Distributed enforcement uses explicit revocation and locally enforced bounded authority; do not assume instantaneous delivery of revocation or disable independent safety controls. See [goal-oriented system integrity](goal-integrity.md).
 
 ## Goal-oriented admission and supervision
 
-An IN starts with no admitted TOs. Candidate identity is verified before capability evaluation; even a valid credential does not establish the candidate's usefulness, truthfulness or compatibility. Evaluate the proposed contribution in a limited, non-authoritative context, resolve goal-critical conflict and grant only the justified operational scope. Continually re-evaluate the active set against the current goals, constraints and evidence. This complements rather than replaces cryptographic integrity, runtime trust policy and independent hazard controls. See [goal-oriented system integrity](goal-integrity.md).
+An IN starts with no admitted TOs. The candidate's trust unit and its binding are verified before capability evaluation; even valid identity or integrity evidence does not establish the candidate's usefulness, truthfulness or compatibility. Evaluate the proposed contribution in a limited, non-authoritative context, resolve goal-critical conflict and grant only the justified operational scope. Continually re-evaluate the active set against the current goals, constraints and evidence. This complements rather than replaces cryptographic integrity, runtime trust policy and independent hazard controls. See [goal-oriented system integrity](goal-integrity.md).
 
 ## Safe execution
 
@@ -34,7 +34,7 @@ For optional [delegated reflexes](reflexes.md), the fact that an IN learned a ru
 
 ## Audit and implementation lifecycle
 
-- Record identity, capability, policy result, correlation identifier, timing and outcome; redact secrets and sensitive observations.
+- Record trust-unit identity or derived reference, scoped TO/capability binding, policy result, correlation identifier, timing and outcome; redact secrets and sensitive observations.
 - Separate implementations must keep build and release permissions minimal. Where project-owned container publishing is needed, use GHCR with narrowly scoped permissions.
 - Pin dependencies and third-party CI actions, test artifacts, and add provenance and vulnerability checks before public releases.
 - Review repository and package visibility independently before publication, and review commit metadata, history and configuration for personal information or secrets.

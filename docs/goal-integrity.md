@@ -4,28 +4,44 @@ Status: draft architecture extension. This describes logical security, capabilit
 
 ## Two independent questions
 
-The IN owns the system goals and the authority to admit, use and withdraw TO capabilities. The TO owns its identity proof, capability description and local enforcement.
+The IN owns the system goals and the authority to admit, use and withdraw TO capabilities. The TO owns its capability description and local enforcement. Identity and trust evidence may be provided by the TO itself, an encompassing verified trust unit or an independent verifier.
 
-- **Identity and authority:** Is this the enrolled TO, is its proof fresh, and is the proposed interaction authorized?
+- **Identity and authority:** Is the supplying trust unit the expected one, is the evidence fresh, is this TO within its verified scope, and is the proposed interaction authorized?
 - **Goal-oriented system integrity:** Does admitting or continuing to use this capability preserve the system's ability to pursue its current goals within applicable constraints, and does it provide a justified contribution?
 
 Neither answer substitutes for the other. A cryptographically authenticated provider can still supply incorrect or irrelevant observations. A seemingly useful observation cannot authenticate the provider. Goal-oriented integrity here means the sustained coherence of the active capability set, observations, actions and goals; it is not cryptographic code or data integrity, attestation, a proof of goal achievement or a replacement for independent safety controls.
 
 ## Bootstrap with no active TOs
 
-An IN starts from an empty *admitted* TO set, including when restoring a previous configuration. Physical devices, persisted locators, prior assessments and previously enrolled identities may already exist; these are candidates and evidence, not automatically restored operational authority. The bootstrap path for trust policy, goal constraints, minimal credential verification and any necessary independent safety protections must be available without relying on an unadmitted TO.
+An IN starts from an empty *admitted* TO set, including when restoring a previous configuration. Physical devices, persisted locators, prior assessments and previously enrolled identities may already exist; these are candidates and evidence, not automatically restored operational authority. The bootstrap path for trust policy, goal constraints, minimal identity and integrity verification and any necessary independent safety protections must be available without relying on an unadmitted TO.
 
 The IN determines which capabilities it needs to pursue the goal and assesses available candidates incrementally. A goal with insufficient capabilities is unsatisfied, not implicitly achievable. Enter or remain in an appropriate limited or safe state rather than attempting an unverified physical action. Mandatory independent hardware protection is never disabled to create an empty baseline.
 
+## Trust units and composite identity
+
+A globally unique identifier, fixed serial number or individual cryptographic credential is not mandatory for each TO. The unit of trust is the entity or composite whose identity and integrity can be sufficiently verified for the requested capability and deployment risk. A TO is a logical capability provider; this trust boundary need not coincide with a single physical component, process, network address or MCP endpoint. Multiple TOs may be evaluated within one trust unit without merging their capability ownership.
+
+| Trust arrangement | Evidence and scope |
+| --- | --- |
+| Individually identifiable TO | The TO is its own trust unit and supplies verifiable identity evidence, for example proof of an enrolled credential. |
+| Non-individually identifiable TO within an identified unit | The TO is evaluated as part of a larger verified assembly or logical unit. A trusted boundary or verifier demonstrates that the capability and applicable attachment belong to the unit and that the unit's approved composition and behavior remain within policy. The IN cannot claim a unique identity for an individual component. |
+| Derived composite identity | A sufficiently discriminating, stable set of independently verifiable properties of a composite may define a deployment-scoped identity and baseline against which its integrity is checked. Composition, topology, configuration, physical characteristics and reproducible challenge observations are possible sources of evidence. A profile must justify stability, discrimination, freshness, resistance to spoofing and acceptable substitution for its threat model. A separate serial number or per-component key is not required. |
+
+A composite identity is not automatically a cryptographic identity, and complexity alone does not establish uniqueness, authenticity or tamper resistance. A digest of self-reported values is not proof of their authenticity. Where a derived identity is used, distinguish the stable identity reference from the measured state or integrity baseline; require a trusted observation/verification path and adequate binding to the expected enrolled or otherwise authorized unit. Cryptographic measurement and attestation may be useful where available; neither is mandated per component. If evidence cannot distinguish an unauthorized substitution that matters to the requested use, restrict or deny that use. Identical interchangeable parts may be accepted as equivalent only within the explicitly approved baseline and policy; do not claim that such substitutions can always be detected.
+
+The trust profile declares the unit boundaries, identities or derived references, approved membership or equivalence criteria, relevant capability-to-unit binding and verification method. Scoped attachment/role references may distinguish channels or capabilities without identifying individual hardware. Provider descriptions are still owned by the TO; the trust unit is not a license for the IN to encode device-specific knowledge or invent capability semantics. A composite controller may expose a TO for raw subcomponents or attest on behalf of separate logical TOs.
+
+For example, an anonymous I²C sensor can be evaluated as part of an identified measurement assembly. The IN may accept the assembly's evidence about its approved sensor attachment and operation without asserting that the sensor has a unique hardware identity. Alternatively, an assembly with a sufficiently discriminating verified configuration and challenge response can be assigned a derived identity. A bus address alone identifies neither case.
+
 ## Identity challenge and continued trust
 
-Before admitting a TO, the IN (or its trusted verifier acting on its behalf) challenges the provider to prove control of its enrolled device credential. A supported security profile must define a replay-resistant, fresh proof bound to the expected identity and applicable session or attachment context. For example, a fresh unpredictable challenge can be answered using a credential-backed signature verified against a trusted enrollment record. The TO need not and must not disclose private keys. An equivalent established authenticated transport handshake may satisfy this requirement if it provides the required proof and binding. Do not invent application cryptography or assume MCP discovery, stdio attachment or a self-reported name is authentication.
+Before admitting a TO, the IN (or its trusted verifier acting on its behalf) verifies the relevant trust unit using a fresh, replay-resistant challenge or equivalent verified mechanism, bound to the expected identity or baseline, applicable session or attachment context, and the TO's relationship to that unit. An individual credential may be challenged directly; a composite may provide fresh evidence bound to its trusted boundary, or its properties may be assessed through an independently trusted measurement path. For example, a fresh unpredictable challenge can be answered with an enrolled credential-backed signature. An equivalent established authenticated transport handshake may satisfy identity proof if it provides the required binding, but does not by itself establish the composition or integrity of an anonymous member. Private keys are not disclosed. Do not invent application cryptography or assume MCP discovery, stdio attachment, a self-reported name or an unverified fingerprint proves identity.
 
-Re-establish proof on reconnect, relevant identity or security context changes, expiry and restart, and at intervals or other risk-based events defined by the trust profile. A known expected identity and an authenticated interaction are distinct from an authorized action. A proof of credential possession is also distinct from device or firmware attestation; a deployment may separately require evidence of platform integrity.
+Re-establish evidence on reconnect, relevant changes to the composition, expected baseline, identity or security context, expiry and restart, and at intervals or other risk-based events defined by the trust profile. A known expected identity and an authenticated interaction are distinct from an authorized action. A proof of credential possession is also distinct from device or firmware attestation; a deployment may separately require evidence of platform integrity. A member change outside the approved equivalence criteria invalidates the relevant composite trust until reassessed; an approved equivalent replacement still undergoes the applicable verification and its goal-oriented contribution is re-evaluated. No identity baseline is silently relearned just because a changed unit declares itself valid.
 
-A failed challenge during isolated candidate evaluation prevents that candidate from being admitted. It must not, merely by presenting invalid credentials, force the already trusted system to dismantle its reflexes. If verification fails or expires for an admitted TO, or evidence invalidates trust used by the active system, treat it as an active-system trust failure. The following applies:
+A failed challenge during isolated candidate evaluation prevents that candidate from being admitted. It must not, merely by presenting invalid credentials, force the already trusted system to dismantle its reflexes. If verification fails or expires for an admitted TO or its trust unit, or evidence invalidates trust used by the active system, treat it as an active-system trust failure. The following applies:
 
-1. Immediately mark the provider untrusted or unavailable in the IN, deny its operational use and suspend reliance on its observations. Record the cause and affected context without declaring every failure malicious.
+1. Immediately mark all providers whose operation depends on the invalidated trust unit untrusted or unavailable in the IN, deny their operational use and suspend reliance on their observations. Record the cause and affected context without declaring every failure malicious.
 2. Withdraw **all active IN-delegated reflexes** as the conservative default for that logical IN. Invalidate their authority at the IN and notify participants; do not generate or renew dependent grants or issue affected new actions.
 3. Participating TOs cease accepting withdrawn authority when notified and independently stop accepting expired or unverifiable grants within the profile-defined validity bounds, including on loss of contact. The IN cannot promise instantaneous remote withdrawal across a partition. Reflex authority therefore requires a bounded lifetime and locally enforced revocation or expiry behavior.
 4. Reassess the goal, the remaining verified capability set and dependent observations. Degrade or enter the defined safe state where coherent authorized operation cannot be established. Independent physical safety protections must continue.
@@ -37,7 +53,7 @@ A failed challenge during isolated candidate evaluation prevents that candidate 
 flowchart TD
     G["Goal and applicable constraints"] --> N["Identify a capability need"]
     N --> D["Discover candidate / use locator hint"]
-    D --> V["Challenge and verify identity"]
+    D --> V["Verify trust unit and TO binding"]
     V -->|Verified| Q["Isolated evaluation"]
     V -->|Failed candidate| H["Keep out of active capability set"]
     Q --> E{"Necessary or justified contribution without unresolved conflict?"}
@@ -57,7 +73,7 @@ Before admitting a capability, the IN must establish evidence for its necessity 
 
 Suppose an IN has a goal to remain upright. It has already admitted relevant orientation and motion observations and a stabilization capability. A newly discovered microphone may report wind-like sound. During its evaluation, sound is recorded as candidate evidence, not an authoritative fall indication or a trigger for a corrective movement.
 
-- The microphone's identity and reported capability are verified first. Its potential contribution is evaluated in relation to the upright goal.
+- The microphone's trust unit, its binding to that unit and its reported capability are verified first. Its potential contribution is evaluated in relation to the upright goal.
 - Compare observations with appropriate time alignment, provenance, quality and uncertainty. If the established orientation and motion observations show no loss of balance, wind noise alone does not establish a fall. Continue the previously validated behavior, subject to existing safeguards.
 - Sound may nevertheless be useful as an environmental or anticipatory observation if independent evidence establishes a useful relationship. New evidence may reveal a fault or blind spot in existing providers; do not assume earlier sensors are infallible or discard disagreement automatically.
 - If a candidate introduces an unresolved contradiction that could affect a goal-critical action, keep that use outside the admitted set, investigate and choose a conservative response. Do not give the new source unvalidated authority over the stabilization behavior.
@@ -67,13 +83,14 @@ This example is an evidence-fusion and admission constraint, not an algorithm fo
 
 ## Continuous goal-oriented supervision
 
-Track the active set and the goals, constraints, evidence and dependencies that justify it. Re-evaluate on capability or goal changes, trust failures, degraded observations, conflicts and other policy-defined events. Withdraw or restrict capabilities when the evidence or authorization supporting their use no longer holds. Favor a minimal justified set, not a fixed hardware configuration or an assumption that more data is always better.
+Track the active set and the goals, constraints, evidence, trust-unit membership and dependencies that justify it. Re-evaluate on capability or goal changes, trust failures, degraded observations, conflicts and other policy-defined events. Withdraw or restrict capabilities when the evidence or authorization supporting their use no longer holds. Favor a minimal justified set, not a fixed hardware configuration or an assumption that more data is always better.
 
 Reasoning may identify hypotheses or conflicts and propose admission or withdrawal. Trust verification, authorization, reflex invalidation, bounded authority and local safety enforcement must not depend solely on successful GenAI inference. Retain evaluation decisions as persistent memory with provenance and validity; memory does not convey new authority or silently reactivate old reflexes.
 
 ## Informative references
 
 - [NIST SP 800-63B-4, Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html), replay resistance: illustrative authentication principle, not a device-conformance profile.
-- [RFC 9334, Remote ATtestation procedureS Architecture](https://www.rfc-editor.org/rfc/rfc9334.html), separation of attestation evidence, appraisal and freshness: relevant where a deployment requires attestation beyond credential possession.
+- [RFC 9334, Remote ATtestation procedureS Architecture](https://www.rfc-editor.org/rfc/rfc9334.html), composite devices (section 3.3), attestation evidence, appraisal and freshness: informative patterns for a verified composite boundary.
+- [RFC 9711, Entity Attestation Token](https://www.rfc-editor.org/rfc/rfc9711.html), submodule claims (section 4.2.18), including submodules without distinct attesting keys: an example of grouped evidence, not a required in.to format.
 
 See [security](security.md), [delegated reflexes](reflexes.md), [requirements](requirements.md) and [validation scenarios](../review/validation.md). Concrete credential formats, challenge mechanisms, validity windows, evaluation methods and evidence thresholds belong to applicable profiles and implementations.

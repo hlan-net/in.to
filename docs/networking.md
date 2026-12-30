@@ -36,7 +36,7 @@ See [memory](memory.md) for the persistence and validity of hints.
 
 DNS-SD and mDNS are suitable foundations for local discovery in networked profiles. A routed deployment may use managed DNS-SD, a discovery proxy or enrolled endpoint configuration. mDNS discovery is local to a link and is not assumed to cross routers.
 
-The architecture has no mandatory public DNS, IPv4, NAT or cloud dependency. IPv6 is required for the common IPv4-independent network baseline, not for direct or local non-IP attachment. Address assignment, routing and topology are deployment choices. Preserve relevant interface scope and do not equate any locator with authenticated identity.
+The architecture has no mandatory public DNS, IPv4, NAT or cloud dependency. IPv6 is required for the common IPv4-independent network baseline, not for direct or local non-IP attachment. Address assignment, routing and topology are deployment choices. Preserve relevant interface scope and do not equate any locator with authenticated identity. A locator or bus address can distinguish a role or attachment within a verified trust unit without being an individually unique TO identifier. The security profile defines how the attachment is bound to the verified unit; the transport does not silently establish membership or authority.
 
 The logical namespace uses DNS-style ordering: IN is the root and TO.IN denotes the capability-provider domain. The public domains `in.to` and `to.in` are not assumed to belong to this project and are not necessary for operation. Non-networked profiles need not use DNS names.
 

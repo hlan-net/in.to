@@ -21,7 +21,7 @@ Use the [agent task](AGENT_REVIEW.md) for role classification and review instruc
 | Q05 | IN-02, NET-02 | IN / transport / system | How is a TO located automatically or through a prepared or learned locator memory? Does the hint merely identify the attachment? | V03 |
 | Q06 | IN-11 | IN / memory component | Can prepared and learned memories be retained and retrieved after restart? How are freshness and provenance handled? | V04 |
 | Q07 | IN-04 | IN / observations | Can the IN distinguish a fresh observation from one that is stale, incomplete or untrustworthy? | V05 |
-| Q08 | TO-03, SEC-02 | TO / IN / system | Is identity independent of a reused locator, bus address or network address? How is identity or authority re-established? | V03, V06 |
+| Q08 | TO-03, SEC-02, SEC-04 | TO / IN / system | Is the TO associated with an individually or collectively verified trust unit? Are scoped role/attachment references distinct from identity and authority? How is composite membership or equivalence verified? | V03, V06, V15 |
 
 ## Communication and interoperability
 
@@ -38,8 +38,8 @@ Use the [agent task](AGENT_REVIEW.md) for role classification and review instruc
 | Q12 | IN-05, SEC-01 | IN / system | Does an unauthorized or invalid controlled action fail before invocation, regardless of model output or attachment hints? | V06, V08 |
 | Q13 | TO-05, SEC-01 | TO / system | Does the provider enforce its own applicable authorization, local limits and safe behavior even if IN input is invalid? | V06, V08 |
 | Q14 | SEC-02 | IN / TO / system | Can credentials and grants expire or be revoked, and is their enforcement independent of cached memory or discovery? | V06 |
-| Q26 | SEC-03 | IN / TO / system | Can IN challenge the enrolled device identity with fresh, replay-resistant verification, reverify at defined times and withdraw operational authority on failure? | V14 |
-| Q15 | REF-01, REF-02, REF-03 | Optional reflex scope | If local or peer reflexes exist, does IN authorize bounded rules while TOs independently enforce them? Does a failed identity challenge of an admitted TO invalidate all active IN-delegated reflexes, including bounded local expiry on loss of contact, without disabling independent safeguards? | V12, V14 |
+| Q26 | SEC-03 | IN / TO / system | Can IN verify the relevant trust unit and TO binding with fresh, replay-resistant evidence, reverify and withdraw dependent authority on failure? | V14, V15 |
+| Q15 | REF-01, REF-02, REF-03 | Optional reflex scope | If local or peer reflexes exist, does IN authorize bounded rules while TOs independently enforce them? Does failed verification of an admitted TO's trust unit invalidate all active IN-delegated reflexes, including bounded local expiry on loss of contact, without disabling independent safeguards? | V12, V14 |
 
 ## Reliability and evidence
 

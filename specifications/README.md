@@ -5,7 +5,7 @@ Draft 0.4. This directory establishes the areas in which independent IN and TO i
 | Contract area | Scope |
 | --- | --- |
 | Discovery and attachment | Service identity, compatibility, automatic discovery and explicit locator hints for supported non-discoverable attachments |
-| Enrollment and trust | Identity, fresh replay-resistant challenge or equivalent proof, session binding, continuing verification, credential lifecycle and revocation |
+| Enrollment and trust | Individual or composite trust units, derived identity/baseline, scope and membership or equivalence, TO binding, fresh replay-resistant challenge or equivalent proof, continuing verification, credential lifecycle and revocation |
 | Transport | Compatible MCP versions, generic network or direct binding, transparent framing and security profile |
 | Capability | Provider-owned self-description, identifiers, typed schemas, units, permissions and constraints |
 | Memory | Provenance, validity and locator-hint semantics; no mandated storage implementation |
