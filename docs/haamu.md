@@ -59,6 +59,6 @@ Record the architecture revision, implementation versions, configuration, expect
 
 ## Repository and distribution
 
-The intended reference implementation repository is `hlan-net/haamu`, separate from the canonical architecture repository `hlan-net/in.to`. Begin with separately runnable components in one reference project; the physical and logical boundaries need not match repository boundaries. Project-owned container images will be published through GitHub Container Registry (GHCR). Apache-2.0 is the intended license.
+The reference implementation repository is `hlan-net/in.to-haamu`, separate from the canonical architecture repository `hlan-net/in.to`. Begin with separately runnable components in one reference project; the physical and logical boundaries need not match repository boundaries. Project-owned container images will be published through GitHub Container Registry (GHCR). Apache-2.0 is the intended license.
 
 Implementation source, container build definitions, concrete model choices, test tooling and deployment configuration belong in the reference implementation repository. The architecture remains independent of Haamu, and architecture publication is not conditional on Haamu being complete. No particular physical product is required for the initial reference system.
