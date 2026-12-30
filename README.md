@@ -2,69 +2,63 @@
 
 **Intelligent Nucleus · Tools & Observations**
 
-An open, AI-native reference architecture for modular robots and other physically embodied intelligent systems.
+An open, AI-native reference architecture for modular intelligent systems operating in physical or digital environments.
 
-> Project status: design and bootstrap (pre-alpha). This repository defines an architecture and a path to a reference implementation. It does not yet contain a working robot runtime.
+> Status: draft architecture. This repository defines roles, principles, boundaries and shared interoperability requirements. It is not a product repository or a reference runtime.
 
 ## Concept
 
-A robot should be able to reason about its environment and use discoverable physical capabilities without having to hard-code every peripheral into its application.
+An intelligent system should reason about its environment and use discoverable capabilities without hard-coding the devices and services that provide them.
 
-**IN (Intelligent Nucleus)** is the decision-making core: it maintains context, interprets observations, plans actions, and coordinates capabilities through a generative AI model or another interchangeable reasoning engine.
-
-**TO (Tools & Observations)** is the peripheral layer: sensors, actuators, and local controllers expose high-level capabilities through Model Context Protocol (MCP) services.
+- **IN — Intelligent Nucleus:** the logical decision-making core. It interprets goals and observations, maintains context, plans and coordinates authorized actions using an interchangeable reasoning engine.
+- **TO — Tools & Observations:** independent capability providers. These may expose sensing, actuation, information, storage, identity, trust or other services through the Model Context Protocol (MCP).
 
 ```mermaid
 flowchart TD
     U["Operator / mission"] --> IN["IN — Intelligent Nucleus"]
-    IN <--> M["Local or remote reasoning model"]
+    IN <--> R["Reasoning engine"]
     IN --> P["Policy and capability broker"]
-    P <-->|MCP over IPv6| N["Peripheral network"]
-    N <--> S["TO — Sensors"]
-    N <--> A["TO — Actuator controllers"]
-    N <--> D["TO — Other capabilities"]
-    A --> HW["Physical actuators"]
-    F["Independent safety interlocks"] --> HW
+    P <-->|MCP over IPv6| N["TO capability network"]
+    N <--> S["Sensing and actuation"]
+    N <--> M["Memory and information"]
+    N <--> T["Identity and trust"]
+    L["Independent enforcement / local control"] --- S
+    L --- T
 ```
 
-## Design principles
+## Principles
 
 - Model-independent reasoning; local inference is a first-class option.
-- IPv6-only communication on the native peripheral network.
-- MCP as the semantic capability interface, not a hard real-time control bus.
-- Discoverable, independently replaceable and authenticated peripherals.
-- Local deterministic control and safety independent of the model.
-- Local robot operation without mandatory cloud or public DNS dependencies.
-- Open specifications, hardware independence and incremental prototyping.
+- IPv6 as a common network baseline, without dependency on IPv4. IPv4 support and dual-stack operation are permitted.
+- MCP as a semantic capability interface, not a hard real-time control protocol.
+- Discoverable, independently replaceable and authenticated capability providers.
+- Local policy enforcement and safety independent of model inference.
+- No mandatory cloud, public DNS or particular hardware platform.
+- Logical architecture separated from deployment topology and implementation.
 
-The initial wired field-network candidate is **10BASE-T1S single-pair Ethernet**. Conventional Ethernet will be used for the first software experiments. Other physical transports can be evaluated without changing the capability interface.
+The architecture specifies what an IN or TO must provide and how they interact, not a particular processor, operating system, programming language, physical field bus or inference product.
 
 ## Repository
 
-| Path | Purpose |
+| Document | Purpose |
 | --- | --- |
-| [docs/architecture.md](docs/architecture.md) | Architecture and system boundaries |
-| [docs/requirements.md](docs/requirements.md) | Draft system requirements |
-| [docs/networking.md](docs/networking.md) | IPv6, discovery and field-network design |
-| [docs/security.md](docs/security.md) | Trust and physical safety |
-| [specifications/](specifications/) | Draft interoperability profile |
-| [core/](core/) | Future IN reference implementation |
-| [peripherals/](peripherals/) | Future TO reference implementations |
-| [reference-hardware/](reference-hardware/) | Hardware evaluation |
-| [examples/](examples/) | Integration examples and test scenarios |
-| [ROADMAP.md](ROADMAP.md) | Incremental implementation plan |
+| [Architecture](docs/architecture.md) | Logical roles, components and system boundaries |
+| [Requirements](docs/requirements.md) | Architecture-level requirements and verification objectives |
+| [Networking](docs/networking.md) | IPv6, MCP, discovery and transport boundaries |
+| [Security](docs/security.md) | Trust, independent enforcement and physical safety |
+| [Ecosystem](docs/ecosystem.md) | Separation of architecture and implementation repositories |
+| [Scenarios](docs/scenarios.md) | Technology-independent interaction scenarios |
+| [Specifications](specifications/) | Shared interoperability contract areas |
+| [Roadmap](ROADMAP.md) | Architecture and specification development |
 
-## Distribution
+## Implementations
 
-Repository: [hlan-net/in.to](https://github.com/hlan-net/in.to).
+Concrete IN runtimes, TO services, devices, firmware, drivers, deployment packages and reference hardware belong in separate repositories. They may independently claim conformance to a published version of the architecture and relevant profiles; this repository does not imply conformance for any particular product.
 
-The planned container distribution is GitHub Container Registry (GHCR), under `ghcr.io/hlan-net/in.to`. The reference core is intended to support Linux ARM64 and AMD64. No container image has been published yet.
+Project-owned implementation container images will use GitHub Container Registry (GHCR). This architecture repository has no container image.
 
-## Project scope
+## Scope and license
 
-in.to is not a new foundation model, a replacement for motor-control firmware, a certified safety controller, a proprietary robot operating system, or a claim of Matter interoperability. It uses established protocols where practical and specifies the integration profile that makes them useful together.
-
-## License
+in.to is not a foundation model, operating system, fieldbus standard, certified safety controller or claim of compatibility with another ecosystem such as Matter.
 
 The intended release is open source. License selection and publication are pending maintainer approval; the MIT License is proposed.
-

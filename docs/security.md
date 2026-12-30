@@ -1,6 +1,6 @@
 # Security and physical safety
 
-Status: draft 0.1. This architecture is not a safety-certified system.
+Status: draft 0.2. This architecture is not a safety-certified system.
 
 ## Threat model
 
@@ -23,13 +23,15 @@ For physical hardware, define the safe state per hazard analysis. Loss of commun
 
 Use idempotency keys or explicit operation correlation where required. Never automatically repeat a physical action if its prior outcome is uncertain. Include bounded timeouts and expiry, and reject stale commands according to the agreed semantics.
 
-The initial prototype uses simulated actuator state or low-risk bench devices. Moving hardware requires a separate hazard assessment, tested limits and fault-injection validation before higher-risk use.
+Physical implementations require a separate hazard assessment, tested limits and fault-injection validation appropriate to their use. Architecture conformance alone is not evidence that a device is safe to operate.
 
-## Audit and release
+## Audit and implementation lifecycle
 
 - Record identity, capability, policy result, correlation identifier, timing and outcome; redact secrets and sensitive observations.
-- Keep build and release permissions minimal. Container publishing must use the GitHub Actions token with narrowly scoped package permissions when possible.
+- Separate implementations must keep build and release permissions minimal. Where project-owned container publishing is needed, use GHCR with narrowly scoped permissions.
 - Pin dependencies and third-party CI actions, test artifacts, and add provenance and vulnerability checks before public releases.
 - Review repository and package visibility independently before publication, and review commit metadata, history and configuration for personal information or secrets.
+
+A TO may provide trust, memory or credential-use capabilities as well as sensing or actuation. Distinguish access to a value from permission to perform an operation with that value. Do not require a provider to disclose private key material to the IN. The choice of secure hardware, credential protocol, storage format and authorization mechanism belongs to the applicable implementation or interoperability profile.
 
 Security claims and conformance status remain provisional until tested.

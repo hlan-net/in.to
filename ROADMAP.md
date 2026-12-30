@@ -1,31 +1,25 @@
-# Roadmap
+# Architecture roadmap
 
-Status: proposed. Milestones describe scope rather than dates or delivery commitments.
+Status: proposed. Milestones describe the evolution of the reference architecture rather than product delivery commitments.
 
-| Milestone | Target | Exit criteria |
+| Milestone | Outcome | Completion evidence |
 | --- | --- | --- |
-| M0 — Bootstrap | Architecture, requirements, boundaries and candidate profile | Maintainer reviews initial documentation, license and publication readiness. |
-| M1 — Software vertical slice | One IN and two simulated MCP TO services over IPv6 | Discover, enroll, observe, authorize, act and audit; negative cases pass. |
-| M2 — Model integration | Local or configurable remote reasoning model | Same scenario runs with the selected model; deterministic tests still pass. |
-| M3 — Distribution | Reproducible Linux AMD64 and ARM64 build | Tested OCI image published to GHCR through GitHub Actions. |
-| M4 — Hardware bench | Native TO on selected hardware and 10BASE-T1S evaluation | Demonstrate a low-risk peripheral; document measured behavior and limitations. |
-| M5 — Interoperability | Versioned profile and conformance suite | Independent TO implementation can interoperate with the reference IN. |
+| A0 — Scope and principles | Shared vocabulary, logical roles, architecture boundaries and ecosystem structure | Maintainer reviews initial architecture and license. |
+| A1 — Logical architecture | IN and TO responsibilities, interaction planes and lifecycle | Reviewed requirements and architecture-level scenarios. |
+| A2 — Interoperability baseline | Versioned common contracts for MCP/IPv6, discovery and trust | Agreed profile scope and compatibility requirements. |
+| A3 — Independent validation | Feedback from separately maintained implementations | Conformance evidence and documented interoperability gaps. |
+| A4 — Architecture release | Versioned, publicly reviewable architecture and applicable profiles | Published documents, traceable changes and scope of validation. |
 
-## Container release plan
+## Implementation work
 
-- Use GitHub Container Registry exclusively for project-owned release images: `ghcr.io/hlan-net/in.to`.
-- Build OCI images for Linux AMD64 and ARM64 when the runtime exists. Additional peripheral images can have separate package names if needed.
-- Use GitHub Actions with least-privilege permissions. Grant `packages: write` only to an authorized publishing job, and use `GITHUB_TOKEN` where supported.
-- Associate images with the repository using OCI source metadata, tag immutable release versions and retain digests for verification.
-- Test before publishing; add dependency and image scanning and attestations as release infrastructure matures.
-- Keep repository and package visibility under explicit maintainer control. A public repository does not by itself guarantee that a GHCR package is public.
+Runtime development, model integration, embedded devices, physical field networks, firmware, hardware design and container delivery take place in separate repositories. These activities can inform architecture decisions and supply verification evidence, but are not part of this repository's release backlog.
 
-No release workflow or image has been created at bootstrap because there is no executable runtime. The first implementation change will introduce the build and test workflow. See [GitHub's Container registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
+Project-owned implementation images are distributed via GHCR. See [ecosystem](docs/ecosystem.md).
 
-## Decisions before public launch
+## Before public publication
 
 - Confirm the open-source license (MIT proposed).
-- Review project scope, naming, current protocol references and safety boundaries.
-- Review all commit metadata and repository content before changing visibility.
-- Keep the repository private until the maintainer explicitly authorizes publication.
-- Decide whether to publish a design-only release or wait until the software vertical slice is ready.
+- Review the logical architecture, terminology, safety boundaries and protocol references.
+- Review commit metadata and repository content. Keep private implementation and product details out of the public architecture.
+- Keep this repository private until the maintainer explicitly authorizes publication.
+- Decide on the first architecture version independently of the readiness of any implementation.

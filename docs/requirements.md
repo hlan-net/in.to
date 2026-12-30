@@ -1,39 +1,38 @@
-# Requirements
+# Architecture requirements
 
-Status: draft 0.1. Requirements are baseline design targets; conformance has not been demonstrated.
+Status: draft 0.2. These are shared design requirements and proposed verification objectives, not a particular implementation backlog or validated conformance standard.
 
-Priority: **MVP** = needed for the initial software proof of concept; **Later** = required before the indicated wider deployment or still to be designed.
+The requirements apply to the logical IN–TO boundary regardless of hardware, programming language, operating system or deployment model.
 
-| ID | Priority | Requirement | Acceptance evidence |
-| --- | --- | --- | --- |
-| IN-01 | MVP | The IN exposes a replaceable reasoning-model adapter. | A deterministic test adapter and one real model adapter execute the same scenario. |
-| IN-02 | MVP | The IN discovers or configures TO endpoints and negotiates MCP sessions. | Two simulated peripherals appear in the catalog and return capabilities. |
-| IN-03 | MVP | The IN tracks available capabilities and device health. | Disconnect a TO; it becomes unavailable, then is rediscovered and reverified. |
-| IN-04 | MVP | The IN holds observations with provenance, timestamps, quality and freshness. | An expired observation cannot authorize a dependent action. |
-| IN-05 | MVP | All proposed device calls pass policy and input validation before transmission. | A forbidden tool or out-of-range parameter is denied and logged. |
-| IN-06 | MVP | The runtime records action requests, outcomes and policy decisions. | The scenario can be reconstructed from audit events without model secrets. |
-| IN-07 | MVP | Model outages produce controlled degradation. | Stop the model service; no new model-driven actuator commands are issued. |
-| IN-08 | Later | An offline deployment runs without a mandatory remote service. | Run a local model and TO nodes with WAN access disabled. |
-| TO-01 | MVP | A native peripheral provides an MCP service using the network profile. | An independent client can initialize and call its advertised operation. |
-| TO-02 | MVP | Capability schemas define typed arguments and bounded operations. | Invalid inputs are rejected by the peripheral itself. |
-| TO-03 | MVP | Each peripheral has a stable, enrolled identity independent of its address. | A device address change preserves identity; an untrusted replacement is denied. |
-| TO-04 | MVP | Actuator commands have explicit completion or failure semantics. | A simulated operation reports its outcome; an uncertain result is not blindly retried. |
-| TO-05 | Later | Hardware controllers enforce local safe states and watchdogs. | Physically validated loss-of-communication and emergency-stop tests. |
-| NET-01 | MVP | The native peripheral network operates over IPv6 without an IPv4 dependency. | End-to-end discovery and MCP operation with IPv4 disabled on the test segment. |
-| NET-02 | MVP | DNS-SD can discover TO candidates without public DNS. | A new peripheral is discovered on the isolated link. |
-| NET-03 | Later | 10BASE-T1S is evaluated for the intended topology and workload. | Measured throughput, latency, jitter, error behavior, cabling and node-count limits. |
-| SEC-01 | MVP | Untrusted, unauthenticated or unauthorized TO interfaces cannot control physical actions. | Negative enrollment and authorization tests. |
-| SEC-02 | Later | Firmware identity, updates, key protection, revocation and commissioning are defined for actual hardware. | Documented lifecycle and security tests. |
-| REL-01 | Later | The core is buildable for Linux AMD64 and ARM64. | CI builds and tests both target architectures. |
-| REL-02 | Later | Container releases use GHCR and versioned OCI images. | Verified pull and execution from GHCR after maintainer-approved release. |
+| ID | Requirement | Example verification objective |
+| --- | --- | --- |
+| IN-01 | The IN supports a replaceable reasoning engine. | Equivalent capability interactions can be exercised without a particular model. |
+| IN-02 | The IN discovers or configures TO endpoints and negotiates compatible MCP behavior. | Independent providers can expose usable capabilities. |
+| IN-03 | The IN tracks available capabilities and their usability. | A disconnected or revoked TO becomes unavailable. |
+| IN-04 | The IN maintains relevant observations with provenance, time, quality and freshness where appropriate. | Stale information cannot satisfy a freshness-dependent action precondition. |
+| IN-05 | Proposed controlled actions pass policy and input validation before invocation. | A forbidden capability or invalid parameter is denied. |
+| IN-06 | The IN can account for action requests, outcomes and policy decisions. | An interaction can be reconstructed without disclosing secrets. |
+| IN-07 | Failure of reasoning produces controlled degradation. | An unavailable reasoning engine cannot issue new model-driven commands. |
+| IN-08 | The architecture permits operation without a mandatory remote service. | An appropriately configured local deployment works without WAN access. |
+| TO-01 | Native TO providers expose capabilities via the agreed MCP/IPv6 profile. | An independently developed client can use the exposed capability. |
+| TO-02 | Capabilities describe typed inputs, outputs and applicable bounds. | The provider rejects invalid requests. |
+| TO-03 | Provider identity is independent of its network address. | Address change does not change established identity. |
+| TO-04 | Operations have defined success, failure and uncertainty semantics. | An uncertain action is not blindly repeated. |
+| TO-05 | TO providers independently enforce applicable access, operating and safety constraints. | A disallowed operation cannot bypass local enforcement. |
+| NET-01 | Native IN–TO interoperability must not depend on IPv4; IPv6 is the common baseline. IPv4 support, including dual-stack deployments, is permitted. | End-to-end baseline interactions work with IPv4 unavailable; optional IPv4 support does not violate conformance. |
+| NET-02 | Capabilities can be discovered without public DNS. | A new provider can be discovered within a configured deployment. |
+| NET-03 | A deployment's selected link and physical network satisfy its applicable performance and reliability needs. | The implementation supplies workload-specific evidence. |
+| SEC-01 | Untrusted, unauthenticated or unauthorized providers and requests cannot obtain controlled access. | Negative trust and authorization cases are rejected. |
+| SEC-02 | Identity, authorization, credentials and revocation have explicit lifecycle boundaries. | A revoked identity cannot continue authorized use beyond stated policy limits. |
+| INT-01 | An implementation declares the architecture and interoperability profile versions it supports. | Conformance evidence identifies the implemented scope and exceptions. |
 
-## Non-functional constraints
+## Constraints
 
 - No hard real-time guarantees are assigned to model inference, MCP or ordinary IP transport.
-- No single timing budget is imposed before workloads and selected hardware are measured.
-- The MVP is simulated or uses low-risk peripherals; physical motion is a separate validation milestone.
-- No mandatory public DNS, public cloud, or public network exposure for native peripheral operation.
-- Failure and recovery semantics must be explicit, particularly for actions that are not safely repeatable.
-- Prefer protocol conformance and interchangeable components over vendor-specific shortcuts.
+- Hardware- and workload-specific timing, power, availability and capacity targets belong to deployment or implementation specifications.
+- Safety engineering, certification and hardware hazard assessment remain implementation obligations.
+- Native capability interaction has no mandatory public DNS, public cloud or public network exposure requirement.
+- Access to external memory, credentials or other sensitive material remains subject to each provider's policy.
+- Favor explicit semantics and independently verifiable interfaces over vendor-specific assumptions.
 
-Additional targets for power, resource usage, startup time, deployment scale and availability will be established during hardware evaluation.
+The verification objectives illustrate evidence expected from separate implementations. They do not mandate a particular test tool or product.
