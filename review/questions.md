@@ -10,6 +10,7 @@ Use the [agent task](AGENT_REVIEW.md) for role classification and review instruc
 | --- | --- | --- | --- | --- |
 | Q01 | IN-09 | IN / system | Who owns and changes system-level goals, and who selects capabilities? Can a goal change without redefining TO behavior? | V01 |
 | Q25 | IN-12, IN-13 | IN / system | Does IN start with no admitted TOs, assess the need and conflicts of each new candidate, and prevent unvalidated candidate evidence from overriding established goal-critical behavior? | V13 |
+| Q27 | IN-04, IN-05, IN-13 | IN / system | Are observations and integrity assessments provisional, evidence-linked and revisable? Does the IN distinguish goal relevance, uncertain or contradicted evidence and authority to act without weakening required trust checks? | V17 |
 | Q02 | IN-01 | IN | Can the reasoning component be replaced or exercised with a controlled substitute? | V01 |
 | Q03 | TO-01 | TO / system | Does the provider own and send its own MCP capability descriptions rather than relying on a device-specific definition in the IN? | V02 |
 | Q04 | IN-10, NET-04 | IN / transport / system | Can an independently developed, previously unknown TO be used over a supported profile with unchanged IN executables and a transparent generic transport? | V02 |

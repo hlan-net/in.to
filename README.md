@@ -36,6 +36,7 @@ flowchart TD
 - Goal-oriented system integrity: begin with no admitted TOs, verify an individual or composite trust unit and each TO's binding to it, evaluate each candidate's justified contribution and conflicts before admission, and reassess the active set as goals, evidence or trust change. Individual TO identifiers are not mandatory. Loss of verified trust for an admitted TO invalidates IN-delegated reflexes.
 - Persistent memory may be learned or provisioned in advance, including attachment hints for providers that cannot announce themselves.
 - Local policy enforcement and safety independent of model inference. Optional IN-authorized reflexes may execute locally or between TOs within bounded authority.
+- Evidence-oriented reasoning: observations and integrity assessments are provisional, scoped and revisable; goal relevance, truth assessment and authority to act are distinct. Required trust checks and independent safety constraints remain enforceable.
 - No mandatory cloud, public DNS or particular hardware platform.
 - Logical architecture separated from deployment topology and implementation.
 

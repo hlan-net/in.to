@@ -20,6 +20,8 @@ Treat provider discovery, transport traffic, prepared and learned memories, exte
 
 An IN starts with no admitted TOs. The candidate's trust unit and its binding are verified before capability evaluation; even valid identity or integrity evidence does not establish the candidate's usefulness, truthfulness or compatibility. Evaluate the proposed contribution in a limited, non-authoritative context, resolve goal-critical conflict and grant only the justified operational scope. Continually re-evaluate the active set against the current goals, constraints and evidence. This complements rather than replaces cryptographic integrity, runtime trust policy and independent hazard controls. See [goal-oriented system integrity](goal-integrity.md).
 
+The IN treats successful verification and coherent behavior as scoped evidence rather than absolute certainty. A revisable assessment of the external system may support a bounded, policy-authorized use; it does not weaken mandatory identity or integrity checks, revocation, action validation or independent physical safety. Goal relevance is not evidence that an observation is true.
+
 ## Safe execution
 
 The IN validates each proposed action against an explicit policy before sending a request. The TO validates received commands independently and enforces local limits, state checks and watchdogs. Safety-related controls must not rely on successful model inference, MCP, discovery, network timing or cloud access.
